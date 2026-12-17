@@ -55,11 +55,13 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a');
     if (!a) return;
-    if (a.href.includes('wa.me/')) g('AW-17076577011/k6WcCIfKz5MbEPPF384_');
-    else if (a.href.startsWith('tel:')) g('AW-17076577011/qhgRCITKz5MbEPPF384_');
+    const ev = (name) => { try { window.gtag && gtag('event', name, {page_path: location.pathname, link_text: (a.textContent || '').trim().slice(0, 60)}); } catch (e) {} };
+    if (a.href.includes('wa.me/')) { g('AW-17076577011/k6WcCIfKz5MbEPPF384_'); ev('clic_whatsapp'); }
+    else if (a.href.startsWith('tel:')) { g('AW-17076577011/qhgRCITKz5MbEPPF384_'); ev('clic_llamada'); }
+    else if (a.href.includes('google.com/maps')) ev('clic_como_llegar');
   });
   const form = document.querySelector('form[data-conv]');
-  if (form) form.addEventListener('submit', () => g(form.dataset.conv));
+  if (form) form.addEventListener('submit', () => { g(form.dataset.conv); try { window.gtag && gtag('event', 'formulario_cita', {page_path: location.pathname}); } catch (e) {} });
 
   // Motivo preseleccionado desde la URL (?motivo=Implantes)
   const sel = document.querySelector('select[name="motivo"]');

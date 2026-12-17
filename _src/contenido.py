@@ -16,7 +16,7 @@ IG = "https://www.instagram.com/dr.sebastiansantos/"
 DIRECTIONS = "https://www.google.com/maps/dir/?api=1&destination=Clinica%20Dental%20Dr.%20Santos&destination_place_id=ChIJd_9GH7FZ54YRHD_Q8E2qVlM"
 MAP_EMBED = "https://maps.google.com/maps?q=31.7342347,-106.440706&z=16&output=embed"
 REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJd_9GH7FZ54YRHD_Q8E2qVlM"
-VERSION = "20261217"
+VERSION = "20261217b"
 TODAY = "2026-12-17"
 
 def wa_link(text):
@@ -310,7 +310,7 @@ AVISO = dict(
   ("Responsable", "C.D. Sebastián Roberto Santos Sánchez (Clínica Dental Dr. Santos), con domicilio en Av. Plutarco Elías Calles 315 Sur, Col. El Colegio, C.P. 32340, Ciudad Juárez, Chihuahua, es responsable del tratamiento de los datos personales que nos proporcionas en este sitio. Contacto: <a href=\"mailto:sebastian.roberto.santos@gmail.com\">sebastian.roberto.santos@gmail.com</a> o 614 780 4673."),
   ("Datos que recabamos en el sitio", "Nombre, teléfono o WhatsApp, motivo de consulta y horario preferido que escribes en el formulario de citas, así como los mensajes que nos envías por WhatsApp. En este sitio no te pedimos tu historial médico; esos datos se recaban en consulta, con su propio aviso de privacidad."),
   ("Para qué los usamos", "Para contactarte, agendar, confirmar o cambiar tu cita y responder tus dudas. No usamos tus datos para otros fines sin tu consentimiento."),
-  ("Servicios de terceros", "El formulario se envía mediante el servicio FormSubmit (formsubmit.co), que nos reenvía la información por correo electrónico. El sitio usa Google Analytics y la etiqueta de Google Ads para medir cuántas personas lo visitan y nos contactan; Google puede usar cookies para ello y no recibe lo que escribes en el formulario. Puedes bloquear las cookies desde tu navegador. El mapa se muestra con Google Maps."),
+  ("Servicios de terceros", "El formulario se envía mediante el servicio FormSubmit (formsubmit.co), que nos reenvía la información por correo electrónico. El sitio usa Google Analytics y la etiqueta de Google Ads para medir cuántas personas lo visitan y nos contactan; Google puede usar cookies para ello y no recibe lo que escribes en el formulario. Puedes bloquear las cookies desde tu navegador. Además usamos Microsoft Clarity, que registra de forma anónima cómo se navega el sitio (clics y desplazamiento) para mejorarlo; el formulario de citas está oculto en esas grabaciones. El mapa se muestra con Google Maps."),
   ("Datos compartidos", "No vendemos ni cedemos tus datos. Solo se comunican a las autoridades cuando una ley lo exija."),
   ("Tus derechos", "Puedes solicitar el acceso, rectificación, cancelación u oposición al tratamiento de tus datos, o revocar tu consentimiento, por escrito en el domicilio del consultorio o al correo indicado, con tu nombre, el derecho que ejerces y un medio para responderte. Si consideras que tu derecho no fue atendido, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno."),
   ("Cambios a este aviso", "Cualquier cambio se publicará en esta página."),

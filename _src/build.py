@@ -31,7 +31,8 @@ ICON = {
 }
 
 GTAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17076577011"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-17076577011');gtag('config','G-3TRSR7Y18D');</script>"""
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-17076577011');gtag('config','G-3TRSR7Y18D');</script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zupfswn3cs");</script>"""
 
 def clinic_ld():
     return {"@type": "Dentist", "@id": BASE + "/#clinica", "name": "Clínica Dental Dr. Santos", "alternateName": "Dr. Santos Dental Clinic",
@@ -294,7 +295,7 @@ def agenda():
 <div class="prose"><h2>{A["wa_title"]}</h2><p class="muted">{A["wa_text"]}</p>
 <a class="btn btn-wa" href="{wa(T["wa_default"])}" target="_blank" rel="noopener">{ICON["wa"]}{T["book"]}</a>
 <h2 style="margin-top:1.6em">{A["form_title"]}</h2><p class="muted">{A["form_text"]}</p>
-<form class="form" action="https://formsubmit.co/sebastian.roberto.santos@gmail.com" method="POST" data-conv="AW-17076577011/ZVOZCNqAqpIbEPPF384_">
+<form class="form" data-clarity-mask="True" action="https://formsubmit.co/sebastian.roberto.santos@gmail.com" method="POST" data-conv="AW-17076577011/ZVOZCNqAqpIbEPPF384_">
 <input type="hidden" name="_subject" value="Nueva cita - Página web">
 <input type="hidden" name="_next" value="{BASE}/confirmacion.html">
 <input type="hidden" name="_captcha" value="false">
