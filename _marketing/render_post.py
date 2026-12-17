@@ -15,7 +15,7 @@ spec.json is a list of designs. Each design:
     "bullets": ["optional", "list"],
     "cta": "+52 614 780 4673",
     "foot": "By appointment · Previa cita",
-    "photo": "img/clinica/consultorio-dental-juarez-3.jpg"
+    "photo": "img/clinica/consultorio-dental-juarez-2.jpg"
   }
 Outputs NAME-ig.jpg (1080x1350) and NAME-gbp.jpg (1200x900).
 Requires: pip install playwright pillow (Chrome at /usr/bin/google-chrome or `playwright install chromium`).
