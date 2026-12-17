@@ -68,7 +68,7 @@ def layout(L, path, title, desc, body, alt=None, faq=None, crumb=None, noindex=F
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     verify = '<meta name="google-site-verification" content="xyeJJTvvOo68bhuf375WYLqLHYxQ3wFQsYK5HRERKW4">' if path == "/" else ""
     nav = "".join(f'<a href="{h}" class="hide-m">{e(n)}</a>' for h, n in T["nav"])
-    notice = f'<div class="notice teal" data-from="2026-12-15" data-until="2026-12-30"{hid("2026-12-15", "2026-12-30")}><div class="wrap">{T["closure"]}</div></div>'
+    notice = f'<div class="notice teal" data-from="2026-12-15" data-until="2027-01-02"{hid("2026-12-15", "2027-01-02")}><div class="wrap">{T["closure"]}</div></div>'
     return f"""<!DOCTYPE html>
 <html lang="{L}">
 <head>

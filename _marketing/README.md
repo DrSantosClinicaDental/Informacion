@@ -10,11 +10,20 @@ Guía para las tareas automáticas de marketing y para cualquiera que publique c
 - **Dirección:** Av. Plutarco Elías Calles 315 Sur, 32340 Cd. Juárez, Chih. Entre Paseo Triunfo de la República y Av. Vicente Guerrero, cerca de Walmart Monumental. Estacionamiento sobre la calle José Borunda.
 - **Teléfono / WhatsApp:** 614 780 4673 · +52 614 780 4673 · https://wa.me/526147804673
 - **Horario:** lunes a sábado 8:00–19:00, domingo 10:00–17:00. Solo con cita previa.
-- **Cierre navideño 2026:** 24 al 30 de diciembre.
-- **Pacientes de El Paso:** los recogemos en el Puente Internacional Córdova de las Américas (Bridge of the Americas). Se pide al agendar por WhatsApp. (Costo y horario del traslado: NO confirmados, no mencionarlos.)
+- **Cierre de fin de año 2026:** del 24 de diciembre de 2026 al 2 de enero de 2027. Reabrimos el domingo 3 de enero (10:00–17:00).
+- **Pacientes de El Paso:** los recogemos en el Puente Internacional Córdova de las Américas (Bridge of the Americas). Se pide al agendar por WhatsApp. (El traslado solo es gratis en tratamientos de coronas en adelante; por eso NO se publica costo, horario ni la palabra “gratis”. Se aclara caso por caso por WhatsApp.)
 - **Idiomas:** español (también se puede atender en inglés, pero el doctor pidió NO destacarlo como punto de venta).
 - **Pagos:** efectivo, tarjetas y transferencias. No hay asignación directa a aseguradoras de EE. UU.; se entrega papelería para reembolso.
-- **Precios confirmados:** Valoración con Diagnóstico 360 $400 MXN · Blanqueamiento en consultorio $2,500 MXN (sistema Whiteness HP Maxx, sin lámpara) · Corona de zirconia $3,900 MXN SOLO iniciando antes del 31 de enero de 2027 (promoción).
+- **Precios confirmados (MXN salvo donde dice dólares; se publican como “desde”):**
+  - Consulta $250 · Valoración con Diagnóstico 360 $400
+  - Limpieza $500 · Extracción $800 · Extracción de terceros molares (muelas del juicio) $2,500
+  - Endodoncia $3,000 · Alargamiento de corona $2,000
+  - Coronas $4,500 · Corona de zirconia $3,900 SOLO iniciando antes del 31 de enero de 2027 (promoción)
+  - Placas $3,500
+  - Blanqueamiento en consultorio $2,500 (sistema Whiteness HP Maxx, sin lámpara)
+  - Brackets $3,000 y pagos de $600 · Alineadores $12,000 y pagos de $2,000 al mes
+  - Implante: US$800 al colocarlo; total de US$1,500 a US$1,750 (incluye esos US$800), el resto en un plan de 6 a 12 meses
+  - Sin precio confirmado todavía (no publicar): resinas, carillas de resina, carillas de porcelana, guardas oclusales.
 - **Servicios:** implantes, coronas de zirconia, carillas (porcelana o resina), blanqueamiento, ortodoncia (brackets), endodoncia, resinas, limpiezas, extracciones, guardas oclusales.
 - **Redes:** Facebook https://www.facebook.com/p/Clinica-Dental-Dr-Santos-61583280543596/ · Instagram @dr.sebastiansantos · Google Maps https://maps.google.com/maps?cid=6005174404874518300
 

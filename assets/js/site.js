@@ -5,7 +5,7 @@
   // Horario: 0 = domingo … 6 = sábado. [abre, cierra] en horas.
   const HOURS = {0: [10, 17], 1: [8, 19], 2: [8, 19], 3: [8, 19], 4: [8, 19], 5: [8, 19], 6: [8, 19]};
   // Días cerrados extraordinarios (AAAA-MM-DD, hora de Juárez).
-  const CLOSED = ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30'];
+  const CLOSED = ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02'];
 
   const parts = (d) => Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short'}).formatToParts(d).map(p => [p.type, p.value]));
   const now = new Date();
@@ -32,7 +32,7 @@
     } else {
       // buscar la siguiente apertura
       let d = new Date(now), label = '';
-      for (let i = 0; i < 10; i++) {
+      for (let i = 0; i < 16; i++) {
         const q = parts(d), key = `${q.year}-${q.month}-${q.day}`;
         const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(q.weekday);
         const [oo] = HOURS[wd];
