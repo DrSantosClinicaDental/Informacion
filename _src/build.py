@@ -11,6 +11,9 @@ from contenido import *  # noqa: F401,F403  (datos y textos)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = lambda s: html.escape(s, quote=True)
+def hid(start, end):
+    """'hidden' unless the notice is active on the build date (avoids a layout shift)."""
+    return "" if (not start or TODAY >= start) and TODAY <= end else " hidden"
 def wa(text): return f"https://wa.me/{WA_NUM}?text={quote(text)}"
 
 ICON = {
@@ -65,7 +68,7 @@ def layout(L, path, title, desc, body, alt=None, faq=None, crumb=None, noindex=F
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     verify = '<meta name="google-site-verification" content="xyeJJTvvOo68bhuf375WYLqLHYxQ3wFQsYK5HRERKW4">' if path == "/" else ""
     nav = "".join(f'<a href="{h}" class="hide-m">{e(n)}</a>' for h, n in T["nav"])
-    notice = f'<div class="notice teal" data-from="2026-12-15" data-until="2026-12-30" hidden><div class="wrap">{T["closure"]}</div></div>'
+    notice = f'<div class="notice teal" data-from="2026-12-15" data-until="2026-12-30"{hid("2026-12-15", "2026-12-30")}><div class="wrap">{T["closure"]}</div></div>'
     return f"""<!DOCTYPE html>
 <html lang="{L}">
 <head>
@@ -206,13 +209,13 @@ def home(L):
 <div class="creds"><span>{ICON["cert"]}{T["cred_doc"]}</span><span>{ICON["car"]}{T["cred_bridge"]}</span><span>{ICON["card"]}{T["cred_pay"]}</span></div>
 </div>
 <div class="hero-art">
-<div class="plan" aria-label="{T["plan_alt"]}"><h3>{T["plan_title"]} <small>{T["plan_sample"]}</small></h3><ol>{plan}</ol>
+<div class="plan" aria-label="{T["plan_alt"]}"><h2>{T["plan_title"]} <small>{T["plan_sample"]}</small></h2><ol>{plan}</ol>
 <div class="sum"><span>{T["plan_sum"]}</span><span>✓</span></div><p class="note">{T["plan_note"]}</p></div>
 <div class="float-quote">“{e(REVIEWS["rafael"]["en" if L == "en" else "es_short"])}”<b>{REVIEWS["rafael"]["name"]} · {T["google_review"]}</b></div>
 </div>
 </div></section>
 
-<div class="notice" data-until="2026-12-23" hidden><div class="wrap"><span>{H["promo"]}</span><a href="{H["promo_href"]}">{T["see_more"]} →</a></div></div>
+<div class="notice" data-until="2026-12-23"{hid(None, "2026-12-23")}><div class="wrap"><span>{H["promo"]}</span><a href="{H["promo_href"]}">{T["see_more"]} →</a></div></div>
 
 <section class="sec" id="tratamientos"><div class="wrap">
 <div class="sec-head"><span class="kicker">{H["need_kicker"]}</span><h2>{H["need_title"]}</h2><p>{H["need_sub"]}</p></div>

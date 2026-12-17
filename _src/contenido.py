@@ -16,7 +16,7 @@ IG = "https://www.instagram.com/dr.sebastiansantos/"
 DIRECTIONS = "https://www.google.com/maps/dir/?api=1&destination=Clinica%20Dental%20Dr.%20Santos&destination_place_id=ChIJd_9GH7FZ54YRHD_Q8E2qVlM"
 MAP_EMBED = "https://maps.google.com/maps?q=31.7342347,-106.440706&z=16&output=embed"
 REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJd_9GH7FZ54YRHD_Q8E2qVlM"
-VERSION = "20261217b"
+VERSION = "20261217c"
 TODAY = "2026-12-17"
 
 def wa_link(text):
