@@ -72,4 +72,4 @@ Guía para las tareas automáticas de marketing y para cualquiera que publique c
 - Para cerrar días extraordinarios: agregar las fechas a `CLOSED` en `assets/js/site.js` y el aviso en `build.py` (`notice`).
 - Medición: Google Analytics `G-3TRSR7Y18D` y Google Ads `AW-17076577011` (conversiones de WhatsApp, llamada y formulario).
 - Enlace para pedir reseñas en Google: https://search.google.com/local/writereview?placeid=ChIJd_9GH7FZ54YRHD_Q8E2qVlM
-- Versión anterior del sitio: etiqueta git `sitio-anterior-2026-12-17`.
+- Versión anterior del sitio: commit `f257fd4` (para regresar: `git checkout f257fd4 -- .`).
