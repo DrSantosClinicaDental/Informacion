@@ -1,95 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://clinicadentaldrsantos.com/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/"/>
-  </url>
-  <url>
-    <loc>https://clinicadentaldrsantos.com/en/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/"/>
-  </url>
-  <url>
-    <loc>https://clinicadentaldrsantos.com/implantes</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/implantes"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/dental-implants/"/>
-  </url>
-  <url>
-    <loc>https://clinicadentaldrsantos.com/en/dental-implants/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/implantes"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/dental-implants/"/>
-  </url>
-  <url>
-    <loc>https://clinicadentaldrsantos.com/carillas</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/carillas"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/veneers/"/>
-  </url>
-  <url>
-    <loc>https://clinicadentaldrsantos.com/en/veneers/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/carillas"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/veneers/"/>
-  </url>
-  <url>
-    <loc>https://clinicadentaldrsantos.com/blanqueamiento</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/blanqueamiento"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/teeth-whitening/"/>
-  </url>
-  <url>
-    <loc>https://clinicadentaldrsantos.com/en/teeth-whitening/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/blanqueamiento"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/teeth-whitening/"/>
-  </url>
-  <url>
-    <loc>https://clinicadentaldrsantos.com/coronas-de-zirconia/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/coronas-de-zirconia/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/zirconia-crowns/"/>
-  </url>
-  <url>
-    <loc>https://clinicadentaldrsantos.com/en/zirconia-crowns/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/coronas-de-zirconia/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/zirconia-crowns/"/>
-  </url>
-  <url>
-    <loc>https://clinicadentaldrsantos.com/endodoncia/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/endodoncia/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/root-canal/"/>
-  </url>
-  <url>
-    <loc>https://clinicadentaldrsantos.com/en/root-canal/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/endodoncia/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/root-canal/"/>
-  </url>
-  <url>
-    <loc>https://clinicadentaldrsantos.com/pacientes-de-el-paso/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/pacientes-de-el-paso/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/el-paso-to-juarez/"/>
-  </url>
-  <url>
-    <loc>https://clinicadentaldrsantos.com/en/el-paso-to-juarez/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/pacientes-de-el-paso/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/el-paso-to-juarez/"/>
-  </url>
-  <url>
-    <loc>https://clinicadentaldrsantos.com/Preguntas</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://clinicadentaldrsantos.com/agenda</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
+  <url><loc>https://clinicadentaldrsantos.com/</loc><lastmod>2026-12-17</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/"/></url>
+  <url><loc>https://clinicadentaldrsantos.com/implantes</loc><lastmod>2026-12-17</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/implantes"/><xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/dental-implants/"/></url>
+  <url><loc>https://clinicadentaldrsantos.com/coronas-de-zirconia/</loc><lastmod>2026-12-17</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/coronas-de-zirconia/"/><xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/zirconia-crowns/"/></url>
+  <url><loc>https://clinicadentaldrsantos.com/carillas</loc><lastmod>2026-12-17</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/carillas"/><xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/veneers/"/></url>
+  <url><loc>https://clinicadentaldrsantos.com/blanqueamiento</loc><lastmod>2026-12-17</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/blanqueamiento"/><xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/teeth-whitening/"/></url>
+  <url><loc>https://clinicadentaldrsantos.com/endodoncia/</loc><lastmod>2026-12-17</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/endodoncia/"/><xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/root-canal/"/></url>
+  <url><loc>https://clinicadentaldrsantos.com/extraccion-muelas-del-juicio/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://clinicadentaldrsantos.com/limpieza-dental/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://clinicadentaldrsantos.com/pacientes-de-el-paso/</loc><lastmod>2026-12-17</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/pacientes-de-el-paso/"/><xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/el-paso-to-juarez/"/></url>
+  <url><loc>https://clinicadentaldrsantos.com/en/</loc><lastmod>2026-12-17</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/"/></url>
+  <url><loc>https://clinicadentaldrsantos.com/en/dental-implants/</loc><lastmod>2026-12-17</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/implantes"/><xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/dental-implants/"/></url>
+  <url><loc>https://clinicadentaldrsantos.com/en/zirconia-crowns/</loc><lastmod>2026-12-17</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/coronas-de-zirconia/"/><xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/zirconia-crowns/"/></url>
+  <url><loc>https://clinicadentaldrsantos.com/en/veneers/</loc><lastmod>2026-12-17</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/carillas"/><xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/veneers/"/></url>
+  <url><loc>https://clinicadentaldrsantos.com/en/teeth-whitening/</loc><lastmod>2026-12-17</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/blanqueamiento"/><xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/teeth-whitening/"/></url>
+  <url><loc>https://clinicadentaldrsantos.com/en/root-canal/</loc><lastmod>2026-12-17</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/endodoncia/"/><xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/root-canal/"/></url>
+  <url><loc>https://clinicadentaldrsantos.com/en/el-paso-to-juarez/</loc><lastmod>2026-12-17</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/pacientes-de-el-paso/"/><xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/el-paso-to-juarez/"/></url>
+  <url><loc>https://clinicadentaldrsantos.com/agenda</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://clinicadentaldrsantos.com/Preguntas</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://clinicadentaldrsantos.com/aviso-de-privacidad/</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>

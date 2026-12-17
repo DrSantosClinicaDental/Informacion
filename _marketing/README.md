@@ -12,7 +12,7 @@ Guía para las tareas automáticas de marketing y para cualquiera que publique c
 - **Horario:** lunes a sábado 8:00–19:00, domingo 10:00–17:00. Solo con cita previa.
 - **Cierre navideño 2026:** 24 al 30 de diciembre.
 - **Pacientes de El Paso:** los recogemos en el Puente Internacional Córdova de las Américas (Bridge of the Americas). Se pide al agendar por WhatsApp. (Costo y horario del traslado: NO confirmados, no mencionarlos.)
-- **Idiomas:** español e inglés.
+- **Idiomas:** español (también se puede atender en inglés, pero el doctor pidió NO destacarlo como punto de venta).
 - **Pagos:** efectivo, tarjetas y transferencias. No hay asignación directa a aseguradoras de EE. UU.; se entrega papelería para reembolso.
 - **Precios confirmados:** Valoración con Diagnóstico 360 $400 MXN · Blanqueamiento en consultorio $2,500 MXN (sistema Whiteness HP Maxx, sin lámpara) · Corona de zirconia $3,900 MXN SOLO iniciando antes del 31 de enero de 2027 (promoción).
 - **Servicios:** implantes, coronas de zirconia, carillas (porcelana o resina), blanqueamiento, ortodoncia (brackets), endodoncia, resinas, limpiezas, extracciones, guardas oclusales.
@@ -28,6 +28,9 @@ Guía para las tareas automáticas de marketing y para cualquiera que publique c
 | Carillas | /carillas | /en/veneers/ |
 | Blanqueamiento | /blanqueamiento | /en/teeth-whitening/ |
 | Endodoncia | /endodoncia/ | /en/root-canal/ |
+| Muelas del juicio | /extraccion-muelas-del-juicio/ | – |
+| Limpieza dental | /limpieza-dental/ | – |
+| Agenda | /agenda | – |
 | Desde El Paso | /pacientes-de-el-paso/ | /en/el-paso-to-juarez/ |
 
 ## Cuentas (Windsor.ai)
@@ -38,8 +41,8 @@ Guía para las tareas automáticas de marketing y para cualquiera que publique c
 
 ## Marca
 
-- Colores: azul marino `#003355`, teal `#0d9488`, teal claro `#14b8a6`, verde WhatsApp `#25D366`, fondo `#f8fafc`.
-- Tipografía: Inter (700–800 títulos, 500–600 texto).
+- Colores (iguales en sitio y publicaciones): azul petróleo `#0f4d5c`, petróleo oscuro `#0a3a46`, verde `#26d367`, texto sobre verde `#073b2e`, crema `#fff5e9`, coral `#e7553c`.
+- Tipografía: Poppins (700–800 títulos, 400–600 texto). Fuentes en `assets/fonts/`.
 - Logo blanco: `img/brand/logo-white.png` · logo negro: `logo.png`.
 - Fotos reales de la clínica (sin pacientes): `img/clinica/*.jpg`. Nunca usar fotos con pacientes ni antes/después sin consentimiento escrito.
 - Generador de imágenes: `_marketing/render_post.py` (ver el encabezado del archivo).
@@ -47,7 +50,7 @@ Guía para las tareas automáticas de marketing y para cualquiera que publique c
 
 ## Pilares de contenido (rotar)
 
-1. **El Paso (inglés primero):** traslado desde el puente, atención en inglés, cómo funciona la visita, pagos y papelería de seguro.
+1. **El Paso (en español):** traslado desde el Puente Córdova de las Américas, cómo funciona la visita, pagos y papelería de seguro.
 2. **Tratamientos:** implantes, coronas, endodoncia, blanqueamiento, carillas. Explicación clara + enlace a la página.
 3. **Prevención (español):** encías, cepillado, bruxismo, cuándo ir al dentista.
 4. **Confianza:** fotos reales, cédula profesional, plan con costos claros, horario.
@@ -61,3 +64,12 @@ Guía para las tareas automáticas de marketing y para cualquiera que publique c
 - No incentivar reseñas a cambio de algo ni pedirlas solo a pacientes contentos.
 - No cambiar dirección, teléfono, categorías ni horario regular sin que el doctor lo pida.
 - No gastar dinero en anuncios.
+
+## Sitio web (desde el 17 dic 2026)
+
+- Todo el sitio se genera con `python3 _src/build.py`. Los textos están en `_src/contenido.py`, `_src/servicios_es.py` y `_src/servicios_en.py`; el diseño en `assets/css/site.css` y `assets/js/site.js` (horario, días cerrados, avisos con fecha y conversiones).
+- `d.html` (historia clínica) NO se genera ni se toca.
+- Para cerrar días extraordinarios: agregar las fechas a `CLOSED` en `assets/js/site.js` y el aviso en `build.py` (`notice`).
+- Medición: Google Analytics `G-3TRSR7Y18D` y Google Ads `AW-17076577011` (conversiones de WhatsApp, llamada y formulario).
+- Enlace para pedir reseñas en Google: https://search.google.com/local/writereview?placeid=ChIJd_9GH7FZ54YRHD_Q8E2qVlM
+- Versión anterior del sitio: etiqueta git `sitio-anterior-2026-12-17`.
