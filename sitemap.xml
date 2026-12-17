@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://clinicadentaldrsantos.com/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/"/>
+  </url>
+  <url>
+    <loc>https://clinicadentaldrsantos.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://clinicadentaldrsantos.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://clinicadentaldrsantos.com/en/"/>
+  </url>
+  <url><loc>https://clinicadentaldrsantos.com/implantes</loc></url>
+  <url><loc>https://clinicadentaldrsantos.com/carillas</loc></url>
+  <url><loc>https://clinicadentaldrsantos.com/blanqueamiento</loc></url>
+  <url><loc>https://clinicadentaldrsantos.com/Preguntas</loc></url>
+  <url><loc>https://clinicadentaldrsantos.com/agenda</loc></url>
+</urlset>

@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /d.html
+Disallow: /confirmacion.html
+
+Sitemap: https://clinicadentaldrsantos.com/sitemap.xml
