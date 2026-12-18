@@ -13,6 +13,7 @@ Guía para las tareas automáticas de marketing y para cualquiera que publique c
 - **Cierre de fin de año 2026:** del 24 de diciembre de 2026 al 2 de enero de 2027. Reabrimos el domingo 3 de enero (10:00–17:00).
 - **Pacientes de El Paso:** los recogemos en el Puente Internacional Córdova de las Américas (Bridge of the Americas). Se pide al agendar por WhatsApp. (El traslado solo es gratis en tratamientos de coronas en adelante; por eso NO se publica costo, horario ni la palabra “gratis”. Se aclara caso por caso por WhatsApp.)
 - **Programación en Facebook e Instagram:** siempre en Meta Business Suite (Planificador), para que el doctor vea todo en un solo lugar. Lo programado por API (Windsor) NO aparece ahí. No compartir en Historia de Facebook ni promocionar sin que él lo pida.
+- **Pedidos del doctor (18 dic):** en Facebook e Instagram NO se publica el precio de la corona de zirconia ($3,900 / $5,500). No usar la foto del sillón dental (img/clinica/consultorio-dental-juarez-2.jpg) en publicaciones. Escribir como se habla en Ciudad Juárez: nada de "colación", tejocote ni ponche, y revisar cada frase para que no tenga doble sentido.
 - **Idiomas:** español e inglés: el doctor atiende en inglés. Se puede decir en Google, el sitio, WhatsApp y Doctoralia; en Facebook e Instagram NO se menciona.
 - **Pagos:** efectivo, tarjetas y transferencias. No hay asignación directa a aseguradoras de EE. UU.; se entrega papelería para reembolso.
 - **Precios confirmados (MXN salvo donde dice dólares; se publican como “desde”):**
