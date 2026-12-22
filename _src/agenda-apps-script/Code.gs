@@ -1,0 +1,126 @@
+/**
+ * Agenda en línea — Clínica Dental Dr. Santos (Google Apps Script, gratis).
+ * Ofrece horarios leyendo su Google Calendar y crea la cita como evento.
+ * Instalación paso a paso: LEEME.md (misma carpeta).
+ *
+ * Privacidad del consultorio: la página nunca recibe cuántas citas hay. Cada día se
+ * ofrecen solo unos pocos horarios (OFRECER_POR_PERIODO); los demás, ocupados o no,
+ * se muestran igual: "No disponible".
+ */
+const CONFIG = {
+  CALENDARIO: 'primary',                 // 'primary' = su calendario principal; o el ID de otro calendario
+  // Horario publicado en el sitio. 0 = domingo … 6 = sábado. Quite un día para no ofrecerlo.
+  HORARIO: { 0: ['10:00', '17:00'], 1: ['08:00', '19:00'], 2: ['08:00', '19:00'], 3: ['08:00', '19:00'], 4: ['08:00', '19:00'], 5: ['08:00', '19:00'], 6: ['08:00', '19:00'] },
+  PERIODOS: { m: ['08:00', '12:00'], d: ['12:00', '15:00'], t: ['15:00', '19:00'] }, // mañana, mediodía, tarde
+  INTERVALO_MIN: 60,                     // cada cuánto puede empezar una cita
+  DURACION_MIN: 60,                      // duración de una cita
+  DURACION_POR_MOTIVO: {},               // ej. { 'Endodoncia': 90, 'Limpieza dental': 45 }
+  MARGEN_MIN: 0,                         // minutos libres entre una cita y otra
+  ANTICIPACION_MIN: 120,                 // no ofrecer horarios que empiecen en menos de 2 horas
+  DIAS_MAX: 240,                         // hasta cuántos días adelante se puede agendar
+  OFRECER_POR_PERIODO: 1,                // horarios que se ofrecen por periodo y día (máximo 3 por día)
+  CERRADO: [['2026-12-24', '2027-01-02']], // fechas sin citas (inclusive), formato AAAA-MM-DD
+  CORREO_AVISO: 'sebastian.roberto.santos@gmail.com', // a quién avisar de cada cita nueva
+  INVITAR_PACIENTE: true,                // si el paciente deja correo, Google Calendar le manda la invitación
+  NOMBRE: 'Clínica Dental Dr. Santos',
+  DIRECCION: 'Av. Plutarco Elías Calles 315 Sur, Col. El Colegio, 32340 Cd. Juárez, Chih.',
+  WHATSAPP: '614 780 4673',
+};
+const ZONAS_OK = ['America/Denver', 'America/Ciudad_Juarez', 'America/Boise']; // Cd. Juárez usa la hora de la montaña, igual que El Paso
+
+// ---------- utilidades ----------
+const hm = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const etiqueta = min => String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+const tz = () => Session.getScriptTimeZone();
+const fechaDe = d => Utilities.formatDate(d, tz(), 'yyyy-MM-dd');
+const diaLocal = f => { const [y, m, d] = f.split('-').map(Number); return new Date(y, m - 1, d); };
+const sumarDias = (f, n) => { const d = diaLocal(f); d.setDate(d.getDate() + n); return fechaDe(d); };
+const cerrado = f => CONFIG.CERRADO.some(([a, b]) => f >= a && f <= b);
+const duracion = motivo => CONFIG.DURACION_POR_MOTIVO[motivo] || CONFIG.DURACION_MIN;
+const periodoDe = min => Object.keys(CONFIG.PERIODOS).find(p => min >= hm(CONFIG.PERIODOS[p][0]) && min < hm(CONFIG.PERIODOS[p][1]));
+function semilla(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function calendario() { return CONFIG.CALENDARIO === 'primary' ? CalendarApp.getDefaultCalendar() : CalendarApp.getCalendarById(CONFIG.CALENDARIO); }
+function ocupados(desde, hasta) {
+  return calendario().getEvents(desde, hasta).map(ev => ev.isAllDayEvent()
+    ? [diaLocal(fechaDe(ev.getAllDayStartDate())).getTime(), diaLocal(fechaDe(ev.getAllDayEndDate())).getTime()]
+    : [ev.getStartTime().getTime(), ev.getEndTime().getTime()]);
+}
+function hoy() { return fechaDe(new Date()); }
+
+// Horarios de un día: libre = sin eventos encimados; ofrecido = de los libres, solo unos pocos por periodo.
+function horariosDia(f, oc, dur) {
+  const d = diaLocal(f), h = CONFIG.HORARIO[d.getDay()];
+  if (!h || cerrado(f) || f > sumarDias(hoy(), CONFIG.DIAS_MAX)) return [];
+  const limite = Date.now() + CONFIG.ANTICIPACION_MIN * 60000, mg = CONFIG.MARGEN_MIN * 60000, out = [];
+  for (let t = hm(h[0]); t + dur <= hm(h[1]); t += CONFIG.INTERVALO_MIN) {
+    const ini = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, t).getTime(), fin = ini + dur * 60000;
+    out.push({ t, h: etiqueta(t), p: periodoDe(t), libre: ini >= limite && !oc.some(([a, b]) => ini < b + mg && fin + mg > a) });
+  }
+  for (const p of Object.keys(CONFIG.PERIODOS)) {
+    const libres = out.filter(x => x.p === p && x.libre);
+    libres.sort((a, b) => semilla(f + p + a.h) - semilla(f + p + b.h)).slice(0, CONFIG.OFRECER_POR_PERIODO).forEach(x => (x.ofrecido = true));
+  }
+  return out;
+}
+
+// ---------- GET: horarios para mostrar ----------
+function doGet(e) {
+  try {
+    if (ZONAS_OK.indexOf(tz()) < 0) return json({ ok: false, error: 'zona', msg: 'Configure la zona horaria del proyecto: America/Denver' });
+    const q = e.parameter || {};
+    const dias = (q.dias || '0,1,2,3,4,5,6').split(',').map(Number), per = (q.per || 'm,d,t').split(',');
+    const n = Math.min(10, +q.n || 6), dur = duracion(q.motivo || '');
+    let desde = /^\d{4}-\d{2}-\d{2}$/.test(q.desde || '') ? q.desde : hoy(); if (desde < hoy()) desde = hoy();
+    const ventana = 45, hasta = sumarDias(desde, ventana);
+    const oc = ocupados(diaLocal(desde), diaLocal(sumarDias(hasta, 1)));
+    const res = []; let f = desde;
+    for (; f <= hasta && res.length < n; f = sumarDias(f, 1)) {
+      if (dias.indexOf(diaLocal(f).getDay()) < 0) continue;
+      const horas = horariosDia(f, oc, dur).filter(x => per.indexOf(x.p) >= 0).map(x => ({ h: x.h, ok: !!x.ofrecido }));
+      if (horas.some(x => x.ok)) res.push({ fecha: f, horas });
+    }
+    return json({ ok: true, dias: res, sigue: f <= sumarDias(hoy(), CONFIG.DIAS_MAX) ? f : null });
+  } catch (err) { return json({ ok: false, error: 'servidor', msg: String(err) }); }
+}
+
+// ---------- POST: crear la cita ----------
+function doPost(e) {
+  let b; try { b = JSON.parse(e.postData.contents); } catch (x) { return json({ ok: false, error: 'datos' }); }
+  if (b.web) return json({ ok: true }); // campo trampa para robots
+  const tel = String(b.telefono || '').replace(/\D/g, '').replace(/^(52|1)(?=\d{10}$)/, '');
+  const nombre = String(b.nombre || '').trim().slice(0, 80), motivo = String(b.motivo || 'Cita').trim().slice(0, 60);
+  const correo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.correo || '') ? String(b.correo).trim() : '';
+  if (nombre.length < 3 || tel.length !== 10 || !/^\d{4}-\d{2}-\d{2}$/.test(b.fecha || '') || !/^\d{2}:\d{2}$/.test(b.hora || '')) return json({ ok: false, error: 'datos' });
+  const cache = CacheService.getScriptCache(), kTel = 'tel' + tel, kMin = 'min' + Math.floor(Date.now() / 60000);
+  if (+(cache.get(kTel) || 0) >= 3 || +(cache.get(kMin) || 0) >= 20) return json({ ok: false, error: 'limite' });
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const dur = duracion(motivo), d = diaLocal(b.fecha);
+    const oc = ocupados(d, diaLocal(sumarDias(b.fecha, 1)));
+    const slot = horariosDia(b.fecha, oc, dur).find(x => x.h === b.hora);
+    if (!slot || !slot.libre) return json({ ok: false, error: 'ocupado' });
+    const ini = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, slot.t), fin = new Date(ini.getTime() + dur * 60000);
+    const origen = String(b.origen || 'Sitio web').slice(0, 40), notas = String(b.notas || '').slice(0, 500);
+    const desc = [`Paciente: ${nombre}`, `WhatsApp: ${tel}`, correo ? `Correo: ${correo}` : '', `Motivo: ${motivo}`, notas ? `Comentarios: ${notas}` : '',
+      '', `Agendada en línea desde clinicadentaldrsantos.com. Para cambiar o cancelar: WhatsApp ${CONFIG.WHATSAPP}.`].filter((x, i) => x || i === 5).join('\n');
+    const opts = { description: desc, location: CONFIG.DIRECCION };
+    if (correo && CONFIG.INVITAR_PACIENTE) { opts.guests = correo; opts.sendInvites = true; }
+    const ev = calendario().createEvent(`${motivo} · ${nombre}`, ini, fin, opts);
+    ev.setTag('origen', origen); ev.setTag('telefono', tel);
+    try { ev.setColor(origen.indexOf('QR') >= 0 ? CalendarApp.EventColor.CYAN : CalendarApp.EventColor.GREEN); } catch (x) {}
+    cache.put(kTel, String(+(cache.get(kTel) || 0) + 1), 21600); cache.put(kMin, String(+(cache.get(kMin) || 0) + 1), 120);
+    try {
+      MailApp.sendEmail({ to: CONFIG.CORREO_AVISO, subject: `Nueva cita: ${motivo} — ${Utilities.formatDate(ini, tz(), "dd/MM/yyyy HH:mm")} — ${nombre}`,
+        body: `${desc}\n\nOrigen: ${origen}\nYa está en su Google Calendar.` });
+    } catch (x) {}
+    return json({ ok: true, inicio: ini.toISOString(), fin: fin.toISOString(), invitado: !!opts.guests });
+  } finally { lock.releaseLock(); }
+}
+
+// Ejecute esta función una vez desde el editor para dar permisos y comprobar que todo funciona.
+function probar() {
+  Logger.log('Zona horaria del proyecto: ' + tz() + (ZONAS_OK.indexOf(tz()) < 0 ? '  ← cámbiela a America/Denver en Configuración' : '  ✓'));
+  Logger.log('Calendario: ' + calendario().getName());
+  Logger.log(doGet({ parameter: {} }).getContent().slice(0, 400));
+}

@@ -49,7 +49,7 @@ def clinic_ld():
                 {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "17:00"}],
             "paymentAccepted": "Efectivo, tarjeta, transferencia", "sameAs": [FB, IG]}
 
-def layout(L, path, title, desc, body, alt=None, faq=None, crumb=None, noindex=False, extra_ld=None):
+def layout(L, path, title, desc, body, alt=None, faq=None, crumb=None, noindex=False, extra_ld=None, extra_head=""):
     T = UI[L]; url = BASE + path
     graph = [clinic_ld(), {"@type": "WebPage", "@id": url + "#pagina", "url": url, "name": title, "description": desc, "inLanguage": L, "about": {"@id": BASE + "/#clinica"}}]
     if crumb:
@@ -76,7 +76,7 @@ def layout(L, path, title, desc, body, alt=None, faq=None, crumb=None, noindex=F
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-{verify}{robots}<link rel="canonical" href="{url}">{hl}
+{verify}{robots}<link rel="canonical" href="{url}">{hl}{extra_head}
 <meta property="og:type" content="website"><meta property="og:locale" content="{"es_MX" if L == "es" else "en_US"}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/img/web/og.jpg">
@@ -289,32 +289,35 @@ def service(L, s):
 """
     return layout(L, s["path"], s["title"], s["desc"], body, alt=s.get("alt"), faq=s.get("faq"), crumb=s["crumb"])
 
+AGENDA_HEAD = '<link rel="stylesheet" href="/assets/css/agenda.css?v=20261222">'
+AGENDA_JS = '<script src="/assets/js/agenda.js?v=20261222" defer></script>'
+
 def agenda():
     L = "es"; T = UI[L]; A = AGENDA
-    opts = "".join(f'<option value="{e(o)}">{e(o)}</option>' for o in A["motivos"])
+    motivos = e(json.dumps(A["motivos"], ensure_ascii=False))
     body = f"""
 <section class="page-hero"><div class="wrap"><div><p class="crumbs"><a href="/">Inicio</a> / Agenda</p><h1>{A["h1"]}</h1><p class="lead">{A["intro"]}</p></div><div></div></div></section>
-<section class="sec"><div class="wrap cols">
-<div class="prose"><h2>{A["wa_title"]}</h2><p class="muted">{A["wa_text"]}</p>
-<a class="btn btn-wa" href="{wa(T["wa_default"])}" target="_blank" rel="noopener">{ICON["wa"]}{T["book"]}</a>
-<h2 style="margin-top:1.6em">{A["form_title"]}</h2><p class="muted">{A["form_text"]}</p>
-<form class="form" data-clarity-mask="True" action="https://formsubmit.co/sebastian.roberto.santos@gmail.com" method="POST" data-conv="AW-17076577011/ZVOZCNqAqpIbEPPF384_">
-<input type="hidden" name="_subject" value="Nueva cita - Página web">
-<input type="hidden" name="_next" value="{BASE}/confirmacion.html">
-<input type="hidden" name="_captcha" value="false">
-<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-<label>Nombre<input id="nombre" type="text" name="nombre" required autocomplete="name" placeholder="Tu nombre completo"></label>
-<label>Teléfono o WhatsApp<input id="telefono" type="tel" name="telefono" required autocomplete="tel" placeholder="656 000 0000"></label>
-<label>Motivo<select id="motivo" name="motivo" required><option value="" disabled selected>Selecciona…</option>{opts}</select></label>
-<label>Horario que prefieres (opcional)<input id="horario" type="text" name="horario" placeholder="Ej. martes en la tarde"></label>
-<button class="btn btn-dark" type="submit">Enviar solicitud</button>
-<p class="legal">Al enviar aceptas nuestro <a href="/aviso-de-privacidad/">aviso de privacidad</a>. Te confirmamos por WhatsApp o llamada. La cita queda apartada cuando te confirmamos.</p>
-</form></div>
+<section class="sec" style="padding-top:28px"><div class="wrap cols">
+<div><div class="ag" data-agenda="nueva" data-conv="AW-17076577011/ZVOZCNqAqpIbEPPF384_" data-motivos="{motivos}"><noscript>Para agendar en línea activa JavaScript, o escríbenos por WhatsApp.</noscript></div>
+<p class="muted small" style="margin-top:16px">{A["wa_alt"]} <a href="{wa(T["wa_default"])}" target="_blank" rel="noopener">WhatsApp 614 780 4673</a></p></div>
 <aside class="aside"><div class="box"><h3>{T["first_visit"]}</h3><p class="muted small">{T["first_visit_text"]}</p></div>{quote_html(REVIEWS["luis"], L)}</aside>
 </div></section>
 {visit_block(L, photos=False)}
+{AGENDA_JS}
 """
-    return layout(L, "/agenda", A["title"], A["desc"], body, crumb="Agenda")
+    return layout(L, "/agenda", A["title"], A["desc"], body, crumb="Agenda", extra_head=AGENDA_HEAD)
+
+def proxima():
+    L = "es"; T = UI[L]; P = PROXIMA
+    body = f"""
+<section class="page-hero"><div class="wrap"><div><h1>{P["h1"]}</h1><p class="lead">{P["intro"]}</p></div><div></div></div></section>
+<section class="sec" style="padding-top:28px"><div class="wrap">
+<div class="ag" data-agenda="proxima" style="margin:0 auto"><noscript>Para agendar en línea activa JavaScript, o escríbenos por WhatsApp.</noscript></div>
+<p class="muted small" style="margin:16px auto 0;max-width:760px">¿Dudas sobre qué cita necesitas? <a href="{wa("Hola, soy paciente y quiero agendar mi próxima cita.")}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+</div></section>
+{AGENDA_JS}
+"""
+    return layout(L, "/proxima-cita", P["title"], P["desc"], body, noindex=True, extra_head=AGENDA_HEAD)
 
 def preguntas():
     L = "es"; P = PREGUNTAS
@@ -371,6 +374,7 @@ if __name__ == "__main__":
         for s in SERVICES[L]:
             made.append(out(s["path"], service(L, s))); sm.append((s["path"], s.get("alt")))
     made.append(out("/agenda", agenda())); sm.append(("/agenda", None))
+    made.append(out("/proxima-cita", proxima()))
     made.append(out("/Preguntas", preguntas())); sm.append(("/Preguntas", None))
     made.append(out("/aviso-de-privacidad/", aviso())); sm.append(("/aviso-de-privacidad/", None))
     made.append(out("/confirmacion.html", confirmacion()))

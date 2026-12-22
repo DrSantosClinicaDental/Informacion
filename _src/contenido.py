@@ -254,15 +254,23 @@ SERVICES = {"es": SERVICES_ES, "en": SERVICES_EN}
 # ------------------------------------------------------------------ agenda
 AGENDA = dict(
  title="Agenda tu cita | Clínica Dental Dr. Santos, Ciudad Juárez",
- desc="Agenda tu valoración con Diagnóstico 360 ($400 MXN) por WhatsApp o déjanos tus datos y te contactamos. Atención solo con cita previa en Ciudad Juárez.",
- h1="Agenda tu valoración",
- intro="Lo más rápido es WhatsApp. Si prefieres, déjanos tus datos y te contactamos para confirmar tu cita.",
+ desc="Agenda en línea tu valoración con Diagnóstico 360 ($400 MXN): elige día y hora en menos de un minuto. Atención solo con cita previa en Ciudad Juárez.",
+ h1="Agenda tu cita",
+ intro="Elige el día y la hora que mejor te queden. Toma menos de un minuto y tu cita queda en nuestra agenda.",
+ wa_alt="¿Prefieres que te ayudemos? Escríbenos por WhatsApp y te proponemos día y hora.",
  wa_title="Por WhatsApp (recomendado)",
  wa_text="Cuéntanos qué necesitas y te proponemos día y hora. Si vienes de El Paso, avísanos para coordinar tu traslado desde el puente.",
  form_title="O déjanos tus datos",
  form_text="Te contactamos por WhatsApp o llamada para confirmar tu cita.",
  motivos=["Valoración / revisión general", "Tengo dolor (urgencia)", "Limpieza dental", "Extracción / muelas del juicio", "Resinas",
           "Endodoncia", "Coronas", "Implantes", "Carillas", "Blanqueamiento", "Brackets / ortodoncia", "Guarda oclusal", "Otro"],
+)
+
+PROXIMA = dict(
+ title="Agenda tu próxima cita | Clínica Dental Dr. Santos",
+ desc="Pacientes de la Clínica Dental Dr. Santos: agenden su próxima cita (limpieza, revisión o continuación de tratamiento).",
+ h1="Agenda tu próxima cita",
+ intro="Elige la cita que te indicó el doctor y el día que se te facilite. Te tomará menos de un minuto.",
 )
 
 # ------------------------------------------------------------------ preguntas frecuentes
