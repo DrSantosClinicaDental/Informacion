@@ -26,6 +26,10 @@ const CONFIG = {
   NOMBRE: 'Clínica Dental Dr. Santos',
   DIRECCION: 'Av. Plutarco Elías Calles 315 Sur, Col. El Colegio, 32340 Cd. Juárez, Chih.',
   WHATSAPP: '614 780 4673',
+  // Texto que va en el WhatsApp de confirmación (botón del aviso en Discord), escrito por el doctor
+  MENSAJE_LLEGADA: 'Le dejo la dirección:\n📍Av. Plutarco Elías Calles 315, Manzanas, 32340 Juárez, Chih.\n\n' +
+    '🏬 Local a mano izquierda con vidrio polarizado y número 315 por fuera.\n' +
+    '🚗 Se puede estacionar sobre Calle José Borunda (justo a un costado del local)\n\nhttps://maps.app.goo.gl/qTNJBGoJXWsuaH486?g_st=ic',
 };
 const ZONAS_OK = ['America/Denver', 'America/Ciudad_Juarez', 'America/Boise']; // Cd. Juárez usa la hora de la montaña, igual que El Paso
 
@@ -155,8 +159,8 @@ function avisarDiscord(c) {
   const cuando = `${DIAS_ES[d.getDay()]} ${d.getDate()} de ${MESES_ES[d.getMonth()]}, ${H % 12 || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'a. m.' : 'p. m.'}`;
   const md = s => String(s || '').replace(/[\\*_~`|>\[\]()#]/g, '\\$&').replace(/@/g, '@\u200b');
   const telVer = `${c.tel.slice(0, 3)} ${c.tel.slice(3, 6)} ${c.tel.slice(6)}`;
-  const saludo = `Hola ${String(c.nombre).split(' ')[0]}, le saluda la ${CONFIG.NOMBRE}. Le confirmamos su cita el ${cuando.replace(',', ' a las')} ` + // la hora ya termina en "a. m." o "p. m."
-    `Nuestra dirección: ${CONFIG.DIRECCION} ¡Le esperamos!`;
+  const saludo = `Hola ${String(c.nombre).split(' ')[0]}, le saluda la ${CONFIG.NOMBRE}. Le confirmamos su cita el ${cuando.replace(',', ' a las')}\n\n` + // la hora ya termina en "a. m." o "p. m."
+    `${CONFIG.MENSAJE_LLEGADA}\n\n¡Le esperamos!`;
   const contenido = [`🦷 **Nueva cita — ${cuando}**`, `**Paciente:** ${md(c.nombre)} · ${telVer}`, `**Motivo:** ${md(String(c.motivo).replace(/ \(paciente\)/, ''))}`,
     c.notas ? `**Comentarios:** ${md(c.notas)}` : '', `**Origen:** ${md(c.origen)}`,
     `👉 [Confirmar por WhatsApp](https://wa.me/52${c.tel}?text=${encodeURIComponent(saludo)})`].filter(Boolean).join('\n');
