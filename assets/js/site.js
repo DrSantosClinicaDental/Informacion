@@ -15,6 +15,9 @@
   const hour = +p.hour + (+p.minute) / 60;
   const fmt = (h) => EN ? `${((h + 11) % 12) + 1}:00 ${h < 12 ? 'am' : 'pm'}` : `${((h + 11) % 12) + 1}:00 ${h < 12 ? 'a. m.' : 'p. m.'}`;
 
+  // Origen de la visita: si llegó por un anuncio de Google, se recuerda hasta que agende (lo lee agenda.js)
+  try { const q = new URLSearchParams(location.search); if (q.get('gclid')) sessionStorage.setItem('gclid', q.get('gclid')); if (q.get('utm_source')) sessionStorage.setItem('utm', q.get('utm_source') + '/' + (q.get('utm_medium') || '')); } catch (e) {}
+
   // Avisos con fecha: data-from / data-until (inclusive)
   document.querySelectorAll('[data-until],[data-from]').forEach(el => {
     const from = el.dataset.from, until = el.dataset.until;

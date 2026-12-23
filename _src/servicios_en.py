@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Treatment pages in English. Confirmed facts only."""
 
-EVAL = ("$400 MXN", "Start with your evaluation", None, "Diagnóstico 360: complete check-up and a plan with costs before treatment")
+EVAL = ("$450 MXN", "Your evaluation in January 2027", None, "Includes check-up, X-rays and a cleaning, with your plan and costs before treatment")
 
 SERVICES_EN = [
 dict(path="/en/dental-implants/", alt="/implantes", crumb="Dental implants",
@@ -32,7 +32,7 @@ dict(path="/en/dental-implants/", alt="/implantes", crumb="Dental implants",
 """,
  faq=[("Does getting an implant hurt?", "The implant is placed under local anesthesia. We explain what to expect after the appointment and how to care for the area while it heals."),
       ("How many trips from El Paso will I need?", "Usually at least two: one to place the implant and another, a few months later, for the final crown. Your evaluation tells you the exact plan."),
-      ("How much does an implant cost?", "It depends on your case: available bone, the type of crown and whether any additional procedure is needed. Your $400 MXN evaluation gives you the cost before treatment."),
+      ("How much does an implant cost?", "It depends on your case: available bone, the type of crown and whether any additional procedure is needed. Your evaluation ($450 MXN in January, with X-rays and a cleaning) gives you the cost before treatment."),
       ("How long does an implant last?", "With good hygiene at home and regular check-ups, an implant is designed to last for many years.")]),
 
 dict(path="/en/zirconia-crowns/", alt="/coronas-de-zirconia/", crumb="Zirconia crowns",
@@ -42,7 +42,7 @@ dict(path="/en/zirconia-crowns/", alt="/coronas-de-zirconia/", crumb="Zirconia c
  intro="A crown covers and protects a tooth that is too damaged for a filling. Our zirconia crowns are metal-free, strong and made to match the shade of your natural teeth.",
  wa="Hi! I'd like information about zirconia crowns.",
  price=[("$3,900 MXN", "Zirconia crown · offer", "2027-01-31", "When you start treatment before January 31, 2027"),
-        ("$400 MXN", "Evaluation with Diagnóstico 360", None, "Confirms whether your tooth needs a crown")],
+        ("$450 MXN", "Your evaluation in January 2027", None, "With X-rays and a cleaning. Confirms whether your tooth needs a crown")],
  review="jaqueline",
  body="""
 <h2>Signs a tooth may need a crown</h2>
@@ -65,6 +65,44 @@ dict(path="/en/zirconia-crowns/", alt="/coronas-de-zirconia/", crumb="Zirconia c
  faq=[("How many visits does a crown take?", "Usually more than one: one to prepare the tooth and another to place the final crown. We give you the schedule at your evaluation so you can plan your trips."),
       ("Will the crown match my other teeth?", "Yes. The crown is made to match the shape and shade of your natural teeth."),
       ("Do I need a crown after a root canal?", "Often, especially on molars, because the tooth becomes more fragile. We confirm it at your evaluation.")]),
+
+dict(path="/en/braces-and-aligners/", alt="/brackets-y-alineadores/", crumb="Braces and aligners",
+ title="Braces and Aligners in Juárez near El Paso | Dr. Santos Dental Clinic",
+ desc="Braces and clear aligners in Ciudad Juárez, minutes from the Bridge of the Americas. We check your bite first, and you know your plan and costs before you start.",
+ h1="Braces and aligners in Juárez, minutes from El Paso",
+ intro="There are two ways to straighten your teeth: braces or aligners. We check your bite first, tell you which one fits your case, and you know the cost before you start.",
+ wa="Hi! I'd like information about braces or aligners.",
+ price=[("$3,000 MXN", "Braces · initial payment from", None, "Then payments of $600 MXN"),
+        ("$12,000 MXN", "Aligners · initial payment from", None, "Then payments of $2,000 MXN a month"),
+        EVAL], review="carolina",
+ body="""
+<h2>Braces or aligners?</h2>
+<ul>
+<li><strong>Braces:</strong> small brackets bonded to each tooth and joined by a wire. They stay on for the whole treatment, so they don't depend on you remembering to wear them.</li>
+<li><strong>Aligners:</strong> clear trays you take out to eat and brush. To work, they have to be worn for the hours you're told.</li>
+</ul>
+<p>Not every case can be treated with aligners. An evaluation with X-rays confirms it.</p>
+<h2>What can improve</h2>
+<ul>
+<li>Crowded or rotated teeth.</li>
+<li>Gaps between teeth.</li>
+<li>Some bite problems.</li>
+</ul>
+<h2>How it works</h2>
+<ol>
+<li><strong>Evaluation</strong> with X-rays to check your teeth, gums and bite.</li>
+<li><strong>A healthy mouth first:</strong> cavities or swollen gums are treated before starting.</li>
+<li><strong>Start of treatment</strong> with braces or aligners, according to your plan.</li>
+<li><strong>Follow-up visits</strong> to adjust and check progress.</li>
+<li><strong>At the end,</strong> retainers keep your teeth from moving back.</li>
+</ol>
+<h2>Coming from El Paso?</h2>
+<p>We're minutes from the Bridge of the Americas and open Saturday and Sunday too, so your follow-ups can fit the days you already cross.</p>
+""",
+ faq=[("How long does treatment take?", "It depends on how much your teeth need to move. We give you an estimate for your case at the evaluation."),
+      ("Does it hurt?", "It's normal to feel pressure or discomfort during the first days and after some adjustments."),
+      ("Can adults get braces or aligners?", "Yes. What matters is that your teeth and gums are healthy; we check that at your evaluation."),
+      ("How do payments work?", "Braces: initial payment from $3,000 MXN, then payments of $600 MXN. Aligners: initial payment from $12,000 MXN, then $2,000 MXN a month. We give you the total cost of your case at the evaluation, before you start.")]),
 
 dict(path="/en/veneers/", alt="/carillas", crumb="Veneers",
  title="Veneers in Juárez near El Paso | Dr. Santos Dental Clinic",

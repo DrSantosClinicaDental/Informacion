@@ -16,8 +16,8 @@ IG = "https://www.instagram.com/dr.sebastiansantos/"
 DIRECTIONS = "https://www.google.com/maps/dir/?api=1&destination=Clinica%20Dental%20Dr.%20Santos&destination_place_id=ChIJd_9GH7FZ54YRHD_Q8E2qVlM"
 MAP_EMBED = "https://maps.google.com/maps?q=31.7342347,-106.440706&z=16&output=embed"
 REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJd_9GH7FZ54YRHD_Q8E2qVlM"
-VERSION = "20261222"
-TODAY = "2026-12-17"
+VERSION = "20261223"
+TODAY = "2026-12-22"
 
 def wa_link(text):
     return f"https://wa.me/{WA_NUM}?text={quote(text)}"
@@ -36,7 +36,7 @@ UI = {
   quick="Acciones rápidas", menu="Menú principal", skip="Saltar al contenido",
   brand="Clínica Dental Dr. Santos",
   foot_about="Atención dental en Ciudad Juárez con el Dr. Sebastián Roberto Santos Sánchez, Cirujano Dentista egresado de la UACJ. Valoración y plan con costos antes de cualquier tratamiento.",
-  foot_links=[("/implantes", "Implantes"), ("/coronas-de-zirconia/", "Coronas de zirconia"), ("/carillas", "Carillas"), ("/blanqueamiento", "Blanqueamiento"),
+  foot_links=[("/implantes", "Implantes"), ("/coronas-de-zirconia/", "Coronas de zirconia"), ("/brackets-y-alineadores/", "Brackets y alineadores"), ("/carillas", "Carillas"), ("/blanqueamiento", "Blanqueamiento"),
               ("/endodoncia/", "Endodoncia"), ("/extraccion-muelas-del-juicio/", "Muelas del juicio"), ("/limpieza-dental/", "Limpieza dental"),
               ("/pacientes-de-el-paso/", "Pacientes de El Paso"), ("/Preguntas", "Preguntas frecuentes"), ("/agenda", "Agenda tu cita")],
   visit="Visítanos",
@@ -60,7 +60,7 @@ UI = {
   route_alt="Mapa: cruzas por el Puente Córdova de las Américas y te llevamos a la clínica", clinic="Clínica",
   disclaimer="Contenido informativo; no sustituye una valoración dental.",
   first_visit="Tu primera visita",
-  first_visit_text="Valoración con Diagnóstico 360 por $400 MXN: revisión completa, diagnóstico claro y un plan con costos antes de empezar cualquier tratamiento.",
+  first_visit_text="En enero de 2027, tu valoración con Diagnóstico 360 cuesta $450 MXN e incluye consulta, radiografías y limpieza. Sales con un diagnóstico claro y un plan con costos antes de empezar cualquier tratamiento.",
   also="También te puede interesar"),
  "en": dict(
   home="Home", home_path="/en/",
@@ -74,7 +74,7 @@ UI = {
   quick="Quick actions", menu="Main menu", skip="Skip to content",
   brand="Dr. Santos Dental Clinic",
   foot_about="Dental care in Ciudad Juárez with Dr. Sebastián Roberto Santos Sánchez, a UACJ-trained dental surgeon. Evaluation and a clear plan with costs before any treatment.",
-  foot_links=[("/en/dental-implants/", "Dental implants"), ("/en/zirconia-crowns/", "Zirconia crowns"), ("/en/veneers/", "Veneers"),
+  foot_links=[("/en/dental-implants/", "Dental implants"), ("/en/zirconia-crowns/", "Zirconia crowns"), ("/en/braces-and-aligners/", "Braces and aligners"), ("/en/veneers/", "Veneers"),
               ("/en/teeth-whitening/", "Teeth whitening"), ("/en/root-canal/", "Root canal"), ("/en/el-paso-to-juarez/", "Visiting from El Paso"), ("/", "Sitio en español")],
   visit="Visit us",
   landmark="Between Paseo Triunfo de la República and Av. Vicente Guerrero, a few meters from Walmart Monumental.",
@@ -97,7 +97,7 @@ UI = {
   route_alt="Map: cross the Bridge of the Americas and we drive you to the clinic", clinic="Clinic",
   disclaimer="Information only; it doesn't replace a dental evaluation.",
   first_visit="Your first visit",
-  first_visit_text="Evaluation with Diagnóstico 360 for $400 MXN: a complete check-up, a clear diagnosis and a plan with costs before any treatment.",
+  first_visit_text="In January 2027, your evaluation with Diagnóstico 360 is $450 MXN and includes the check-up, X-rays and a cleaning. You leave with a clear diagnosis and a plan with costs before any treatment.",
   also="You may also like"),
 }
 
@@ -144,10 +144,10 @@ HOME = {
  "es": dict(
   path="/", alt="/en/",
   title="Dentista en Ciudad Juárez | Clínica Dental Dr. Santos",
-  desc="Dentista en Ciudad Juárez con 4.8 estrellas en Google. Valoración con Diagnóstico 360 por $400 MXN y plan con costos antes de empezar. Implantes, coronas, endodoncia y más.",
+  desc="Dentista en Ciudad Juárez con 4.8 estrellas en Google. En enero, consulta, radiografías y limpieza por $450 MXN, con plan y costos antes de empezar. Implantes, coronas, brackets y más.",
   h1="Tu dentista en Ciudad Juárez, <em>cuidadoso y sin sorpresas en el precio</em>",
-  lead="Valoración con Diagnóstico 360 por $400 MXN: revisamos tu boca y te explicamos tus opciones con su costo antes de empezar. Tú decides con calma.",
-  plan_items=[("Valoración con Diagnóstico 360", "Hoy · $400", True), ("Resina en una muela", "Prioridad", False),
+  lead="En enero, tu valoración con Diagnóstico 360 cuesta $450 MXN e incluye consulta, radiografías y limpieza. Te explicamos tus opciones con su costo antes de empezar. Tú decides con calma.",
+  plan_items=[("Valoración con Diagnóstico 360", "Hoy · $450", True), ("Resina en una muela", "Prioridad", False),
               ("Limpieza dental", "Este mes", False), ("Blanqueamiento", "Opcional", False)],
   promo="Blanqueamiento sin lámpara ni calor a $2,400 MXN, solo hasta el 23 de diciembre.", promo_href="/blanqueamiento",
   need_kicker="¿Qué necesitas?", need_title="Empieza por lo que te pasa",
@@ -160,11 +160,11 @@ HOME = {
    ("clean", "Limpieza dental", "Quita el sarro y evita tratamientos más caros.", "Limpieza", "/limpieza-dental/"),
    ("spark", "Quiero dientes más blancos", "Blanqueamiento en consultorio sin lámpara ni calor.", "Blanqueamiento", "/blanqueamiento"),
   ],
-  need_more='También: <a href="/carillas">carillas</a>, <a href="/endodoncia/">endodoncia</a>, resinas, ortodoncia (brackets) y guardas oclusales.',
+  need_more='También: <a href="/carillas">carillas</a>, <a href="/endodoncia/">endodoncia</a>, resinas, <a href="/brackets-y-alineadores/">brackets y alineadores</a> y guardas oclusales.',
   visit1_kicker="Tu primera visita", visit1_title="Así de sencillo es empezar",
   visit1_sub="Primero entiendes qué tienes y cuánto cuesta; después decides.",
   steps=[("Agenda en línea", "Elige el día y la hora que te queden mejor. Toma menos de un minuto.", ""),
-         ("Valoración con Diagnóstico 360", "Revisión completa de tu boca y un diagnóstico claro de lo que necesitas.", "$400 MXN"),
+         ("Valoración con Diagnóstico 360", "En enero incluye consulta, radiografías y limpieza, con un diagnóstico claro de lo que necesitas.", "$450 MXN"),
          ("Tu plan con costos", "Te explicamos tus opciones, qué es urgente y qué puede esperar, y el precio de cada tratamiento.", "")],
   ladder_kicker="Prevención", ladder_title="Atender a tiempo cuesta menos",
   ladder_sub="En odontología, que no duela no significa que esté bien. Así crece un problema cuando se deja pasar:",
@@ -183,7 +183,7 @@ HOME = {
   ep_wa="Hola, vengo de El Paso. ¿Me ayudan a agendar y a coordinar el traslado desde el puente?",
   ep_btn="Pedir cita y traslado", ep_href="/pacientes-de-el-paso/", ep_more="Cómo funciona →",
   faq=[
-   ("¿Cuánto cuesta la primera consulta?", "La valoración con Diagnóstico 360 cuesta $400 MXN. Incluye una revisión completa, un diagnóstico claro y la explicación de tu plan con costos."),
+   ("¿Cuánto cuesta la primera consulta?", "En enero de 2027, la valoración con Diagnóstico 360 cuesta $450 MXN. Incluye consulta, radiografías y limpieza, un diagnóstico claro y la explicación de tu plan con costos."),
    ("¿Atienden sin cita?", "Atendemos solo con cita previa. Te confirmamos la cita por WhatsApp; si no te llega la confirmación, escríbenos antes de salir para asegurarnos de que te estamos esperando."),
    ("Tengo dolor, ¿me pueden atender pronto?", "Escríbenos por WhatsApp o llámanos en cuanto puedas y cuéntanos qué sientes; buscamos el primer espacio disponible. Si la situación pone en riesgo tu vida, como una inflamación que dificulta respirar o tragar, acude al hospital más cercano."),
    ("¿Qué formas de pago aceptan?", "Efectivo, tarjetas y transferencias bancarias."),
@@ -194,10 +194,10 @@ HOME = {
  "en": dict(
   path="/en/", alt="/",
   title="Dentist in Ciudad Juárez near El Paso | Dr. Santos Dental Clinic",
-  desc="Dentist in Ciudad Juárez, minutes from the Bridge of the Americas. Rated 4.8 on Google. $400 MXN evaluation and a plan with costs before treatment. Pickup at the bridge.",
+  desc="Dentist in Ciudad Juárez, minutes from the Bridge of the Americas. Rated 4.8 on Google. In January: check-up, X-rays and cleaning for $450 MXN, with a plan and costs before treatment.",
   h1="Your dentist in Juárez, <em>minutes from El Paso</em>",
-  lead="Start with an evaluation with Diagnóstico 360 ($400 MXN). We explain your options and what each one costs before any treatment, so you can decide calmly.",
-  plan_items=[("Evaluation with Diagnóstico 360", "Today · $400", True), ("Filling on a molar", "Priority", False),
+  lead="In January, your evaluation with Diagnóstico 360 is $450 MXN and includes the check-up, X-rays and a cleaning. We explain your options and what each one costs before any treatment, so you can decide calmly.",
+  plan_items=[("Evaluation with Diagnóstico 360", "Today · $450", True), ("Filling on a molar", "Priority", False),
               ("Dental cleaning", "This month", False), ("Teeth whitening", "Optional", False)],
   promo="Teeth whitening without lamps or heat: $2,400 MXN through December 23.", promo_href="/en/teeth-whitening/",
   need_kicker="What do you need?", need_title="Start with what's going on",
@@ -210,11 +210,11 @@ HOME = {
    ("spark", "I want whiter teeth", "In-office whitening without lamps or heat.", "Whitening", "/en/teeth-whitening/"),
    ("smile", "I want a better smile", "Porcelain or resin veneers for color and shape.", "Veneers", "/en/veneers/"),
   ],
-  need_more="We also do cleanings, fillings, wisdom-tooth extractions, braces and night guards.",
+  need_more="We also do cleanings, fillings, wisdom-tooth extractions, <a href=\"/en/braces-and-aligners/\">braces and aligners</a> and night guards.",
   visit1_kicker="Your first visit", visit1_title="Getting started is simple",
   visit1_sub="First you understand what you have and what it costs; then you decide.",
   steps=[("Message us on WhatsApp", "Tell us what's going on and pick a day and time. We confirm your appointment on WhatsApp.", ""),
-         ("Evaluation with Diagnóstico 360", "A complete check-up and a clear diagnosis of what you need.", "$400 MXN"),
+         ("Evaluation with Diagnóstico 360", "In January it includes the check-up, X-rays and a cleaning, with a clear diagnosis of what you need.", "$450 MXN"),
          ("Your plan with costs", "We explain your options, what's urgent and what can wait, and the price of each treatment.", "")],
   ladder_kicker="Prevention", ladder_title="Treating problems early costs less",
   ladder_sub="In dentistry, no pain doesn't mean no problem. This is how a problem grows when it's left alone:",
@@ -233,7 +233,7 @@ HOME = {
   ep_wa="Hi! I'm coming from El Paso. Can you help me book and arrange the pickup at the bridge?",
   ep_btn="Request appointment & pickup", ep_href="/en/el-paso-to-juarez/", ep_more="How it works →",
   faq=[
-   ("How much is the first visit?", "The evaluation with Diagnóstico 360 is $400 MXN. It includes a complete check-up, a clear diagnosis and an explanation of your plan with costs."),
+   ("How much is the first visit?", "In January 2027, the evaluation with Diagnóstico 360 is $450 MXN. It includes the check-up, X-rays and a cleaning, a clear diagnosis and an explanation of your plan with costs."),
    ("How do I get from El Paso to the clinic?", "Cross the Bridge of the Americas (Córdova) and we pick you up there. Ask for the pickup when you book on WhatsApp."),
    ("Do you take walk-ins?", "We see patients by appointment only. We confirm your appointment on WhatsApp; if you don't get the confirmation, message us before you leave."),
    ("What payment methods do you accept?", "Cash, cards and bank transfers."),
@@ -243,9 +243,9 @@ HOME = {
 }
 
 RELATED = {
- "es": [("/implantes", "Implantes"), ("/coronas-de-zirconia/", "Coronas de zirconia"), ("/carillas", "Carillas"), ("/blanqueamiento", "Blanqueamiento"),
+ "es": [("/implantes", "Implantes"), ("/coronas-de-zirconia/", "Coronas de zirconia"), ("/brackets-y-alineadores/", "Brackets y alineadores"), ("/carillas", "Carillas"), ("/blanqueamiento", "Blanqueamiento"),
         ("/endodoncia/", "Endodoncia"), ("/extraccion-muelas-del-juicio/", "Muelas del juicio"), ("/limpieza-dental/", "Limpieza dental"), ("/pacientes-de-el-paso/", "Pacientes de El Paso")],
- "en": [("/en/dental-implants/", "Dental implants"), ("/en/zirconia-crowns/", "Zirconia crowns"), ("/en/veneers/", "Veneers"),
+ "en": [("/en/dental-implants/", "Dental implants"), ("/en/zirconia-crowns/", "Zirconia crowns"), ("/en/braces-and-aligners/", "Braces and aligners"), ("/en/veneers/", "Veneers"),
         ("/en/teeth-whitening/", "Teeth whitening"), ("/en/root-canal/", "Root canal"), ("/en/el-paso-to-juarez/", "Visiting from El Paso")],
 }
 
@@ -254,8 +254,8 @@ SERVICES = {"es": SERVICES_ES, "en": SERVICES_EN}
 # ------------------------------------------------------------------ agenda
 AGENDA = dict(
  title="Agenda tu cita | Clínica Dental Dr. Santos, Ciudad Juárez",
- desc="Agenda en línea tu valoración con Diagnóstico 360 ($400 MXN): elige día y hora en menos de un minuto. Atención solo con cita previa en Ciudad Juárez.",
- trust=["★★★★★ 4.8 en Google · 19 reseñas", "Cirujano Dentista UACJ · Céd. 15499482", "Valoración $400 MXN con plan y costos"],
+ desc="Agenda en línea: elige día y hora en menos de un minuto. En enero, consulta, radiografías y limpieza por $450 MXN. Atención solo con cita previa en Ciudad Juárez.",
+ trust=["★★★★★ 4.8 en Google · 19 reseñas", "Cirujano Dentista UACJ · Céd. 15499482", "En enero: consulta, radiografías y limpieza $450 MXN"],
  h1="Agenda tu cita",
  intro="Elige el día y la hora que mejor te queden. Toma menos de un minuto y tu cita queda en nuestra agenda.",
  wa_alt="¿Prefieres que te ayudemos? Escríbenos por WhatsApp y te proponemos día y hora.",
@@ -282,7 +282,8 @@ PREGUNTAS = dict(
  groups=[
   ("Primera visita y costos", [
    ("¿Qué debo esperar en mi primera visita?", "Hacemos un examen dental completo, que puede incluir radiografías digitales. Revisamos tu historial médico y dental y lo que te preocupa o quieres mejorar. Después te explicamos tu plan de tratamiento con costos y resolvemos tus dudas."),
-   ("¿Cuánto cuesta la valoración?", "La valoración con Diagnóstico 360 cuesta $400 MXN."),
+   ("¿Cuánto cuesta la valoración?", "En enero de 2027, la valoración con Diagnóstico 360 cuesta $450 MXN e incluye consulta, radiografías y limpieza."),
+   ("¿Manejan brackets y alineadores?", "Sí. En tu valoración revisamos tu mordida y te decimos cuál opción le conviene a tu caso, con su costo antes de empezar."),
    ("¿Tienen opciones para mi presupuesto?", "Sí. Te explicamos las opciones de tratamiento y de materiales para que elijas la que mejor se adapte a tu bolsillo sin sacrificar calidad."),
    ("¿Atienden sin cita?", "Solo con cita previa. Te confirmamos por WhatsApp; si no recibes la confirmación, escríbenos antes de salir."),
   ]),

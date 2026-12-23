@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """Páginas de tratamientos en español. Solo datos confirmados."""
 
-VALORACION = ("$400 MXN", "Empieza con tu valoración", None, "Diagnóstico 360: revisión completa y plan con costos antes de empezar")
+VALORACION = ("$450 MXN", "Tu valoración en enero de 2027", None, "Incluye consulta, radiografías y limpieza, con tu plan y su costo antes de empezar")
 
 SERVICES_ES = [
 # ---------------------------------------------------------------- IMPLANTES
 dict(path="/implantes", alt="/en/dental-implants/", crumb="Implantes dentales",
  title="Implantes Dentales en Ciudad Juárez | Clínica Dental Dr. Santos",
- desc="Recupera un diente perdido con implantes dentales en Ciudad Juárez. Valoración con Diagnóstico 360 por $400 MXN y plan con costos antes de empezar.",
+ desc="Recupera un diente perdido con implantes dentales en Ciudad Juárez. En enero, valoración con radiografías y limpieza por $450 MXN, y tu plan con costos.",
  h1="Implantes dentales en Ciudad Juárez",
  intro="Un implante reemplaza el diente desde la raíz para que vuelvas a masticar y sonreír con seguridad. Primero valoramos tu caso y te explicamos el plan y su costo antes de empezar.",
  wa="Hola, quiero información sobre implantes dentales.",
@@ -39,7 +39,7 @@ dict(path="/implantes", alt="/en/dental-implants/", crumb="Implantes dentales",
 """,
  faq=[("¿Duele ponerse un implante?", "Se coloca con anestesia local. Te explicamos qué esperar después de la cita y cómo cuidar la zona mientras sana."),
       ("¿Cuánto tarda el tratamiento completo?", "Normalmente unos meses, porque el hueso necesita tiempo para fijarse al implante antes de colocar la corona. En tu valoración te damos el calendario de tu caso."),
-      ("¿Cuánto cuesta un implante?", "Depende de tu caso: el hueso disponible, el tipo de corona y si se necesita algún procedimiento adicional. En tu valoración con Diagnóstico 360 ($400 MXN) te damos el costo antes de empezar."),
+      ("¿Cuánto cuesta un implante?", "Depende de tu caso: el hueso disponible, el tipo de corona y si se necesita algún procedimiento adicional. En tu valoración con Diagnóstico 360 ($450 MXN en enero, con radiografías y limpieza) te damos el costo antes de empezar."),
       ("¿Cuánto dura un implante?", "Con buena higiene en casa y revisiones regulares, está diseñado para durar muchos años.")]),
 
 # ---------------------------------------------------------------- CORONAS
@@ -50,7 +50,7 @@ dict(path="/coronas-de-zirconia/", alt="/en/zirconia-crowns/", crumb="Coronas de
  intro="Una corona cubre y protege un diente que ya no se puede reparar con una resina. Nuestras coronas de zirconia son libres de metal, resistentes y del tono de tus dientes naturales.",
  wa="Hola, quiero información sobre coronas de zirconia.",
  price=[("$3,900 MXN", "Corona de zirconia · promoción", "2027-01-31", "Iniciando tu tratamiento antes del 31 de enero de 2027"),
-        ("$400 MXN", "Valoración con Diagnóstico 360", None, "Confirma si tu diente necesita corona")],
+        ("$450 MXN", "Tu valoración en enero de 2027", None, "Con radiografías y limpieza. Confirma si tu diente necesita corona")],
  review="jaqueline",
  body="""
 <h2>4 señales de que tu diente puede necesitar una corona</h2>
@@ -74,6 +74,45 @@ dict(path="/coronas-de-zirconia/", alt="/en/zirconia-crowns/", crumb="Coronas de
  faq=[("¿Cuántas citas necesito para una corona?", "Normalmente más de una: una para preparar el diente y otra para colocar la corona final. Te damos el calendario en tu valoración."),
       ("¿La corona se ve natural?", "Sí. Se fabrica a la medida y del tono de tus dientes."),
       ("¿Necesito corona después de una endodoncia?", "Con frecuencia, sobre todo en muelas, porque el diente queda más frágil. Lo confirmamos en la valoración.")]),
+
+# ---------------------------------------------------------------- BRACKETS Y ALINEADORES
+dict(path="/brackets-y-alineadores/", alt="/en/braces-and-aligners/", crumb="Brackets y alineadores",
+ title="Brackets y Alineadores en Ciudad Juárez | Clínica Dental Dr. Santos",
+ desc="Brackets y alineadores en Ciudad Juárez, a minutos del Puente Córdova. Primero revisamos tu mordida y conoces tu plan, tus pagos y su costo antes de empezar.",
+ h1="Brackets y alineadores en Ciudad Juárez",
+ intro="Hay dos formas de acomodar tus dientes: con brackets o con alineadores. Primero revisamos tu mordida, te decimos cuál le conviene a tu caso y conoces su costo antes de empezar.",
+ wa="Hola, quiero información sobre brackets o alineadores.",
+ price=[("$3,000 MXN", "Brackets · pago inicial desde", None, "Después, pagos de $600 MXN"),
+        ("$12,000 MXN", "Alineadores · pago inicial desde", None, "Después, pagos de $2,000 MXN al mes"),
+        VALORACION], review="carolina",
+ body="""
+<h2>¿Brackets o alineadores?</h2>
+<ul>
+<li><strong>Brackets:</strong> piezas pequeñas que se pegan a cada diente y se unen con un arco. Van fijos todo el tratamiento, así que no dependen de que te acuerdes de usarlos.</li>
+<li><strong>Alineadores:</strong> férulas transparentes que te quitas para comer y para cepillarte. Para que funcionen hay que usarlas las horas que se te indiquen.</li>
+</ul>
+<p>No todos los casos se pueden tratar con alineadores. La valoración con radiografías lo confirma.</p>
+<h2>¿Qué se puede mejorar?</h2>
+<ul>
+<li>Dientes encimados o girados.</li>
+<li>Espacios entre los dientes.</li>
+<li>Algunos problemas de mordida.</li>
+</ul>
+<h2>Cómo es el proceso</h2>
+<ol>
+<li><strong>Valoración</strong> con radiografías para revisar tus dientes, tus encías y tu mordida.</li>
+<li><strong>Tu boca sana primero:</strong> si hay caries o encías inflamadas, eso se atiende antes.</li>
+<li><strong>Inicio del tratamiento</strong> con brackets o con alineadores, según tu plan.</li>
+<li><strong>Citas de revisión</strong> para ajustar y ver el avance.</li>
+<li><strong>Al terminar,</strong> se usan retenedores para que los dientes no se vuelvan a mover.</li>
+</ol>
+<h2>¿Vienes de El Paso?</h2>
+<p>Estamos a minutos del Puente Córdova de las Américas y abrimos también sábado y domingo, para que tus revisiones queden de paso cuando cruzas.</p>
+""",
+ faq=[("¿Cuánto tarda el tratamiento?", "Depende de cuánto se tengan que mover tus dientes. En tu valoración te damos un tiempo estimado para tu caso."),
+      ("¿Duele?", "Es normal sentir presión o molestia los primeros días y después de algunos ajustes."),
+      ("¿Los adultos también pueden usarlos?", "Sí. Lo importante es que tus dientes y encías estén sanos; lo revisamos en tu valoración."),
+      ("¿Cómo se paga?", "Brackets: pago inicial desde $3,000 MXN y pagos de $600 MXN. Alineadores: pago inicial desde $12,000 MXN y pagos de $2,000 MXN al mes. En tu valoración te damos el costo total de tu caso antes de empezar.")]),
 
 # ---------------------------------------------------------------- CARILLAS
 dict(path="/carillas", alt="/en/veneers/", crumb="Carillas dentales",
@@ -158,7 +197,7 @@ dict(path="/endodoncia/", alt="/en/root-canal/", crumb="Endodoncia",
  faq=[("¿Cómo sé si necesito una endodoncia?", "Solo una valoración con radiografías lo confirma. Escríbenos si tienes dolor, inflamación o sensibilidad que no se quita."),
       ("¿Duele una endodoncia?", "Se hace con anestesia local. El objetivo del tratamiento es justamente quitar el dolor que causa el nervio inflamado o infectado."),
       ("¿Necesitaré corona después?", "Con frecuencia, sobre todo en muelas. Te lo decimos en la valoración y lo incluimos en tu plan."),
-      ("¿Cuánto cuesta la valoración?", "La valoración con Diagnóstico 360 cuesta $400 MXN.")]),
+      ("¿Cuánto cuesta la valoración?", "En enero de 2027, la valoración con Diagnóstico 360 cuesta $450 MXN e incluye consulta, radiografías y limpieza.")]),
 
 # ---------------------------------------------------------------- MUELAS DEL JUICIO
 dict(path="/extraccion-muelas-del-juicio/", crumb="Muelas del juicio",
@@ -189,7 +228,7 @@ dict(path="/extraccion-muelas-del-juicio/", crumb="Muelas del juicio",
 """,
  faq=[("¿Duele sacarse una muela del juicio?", "Se hace con anestesia local, así que durante la extracción no deberías sentir dolor. Después es normal tener algo de molestia e inflamación unos días; te damos indicaciones para tu recuperación."),
       ("¿Hay que sacar todas las muelas del juicio?", "No siempre. Si salieron bien y se pueden limpiar, a veces no hace falta. Lo definimos con la valoración y la radiografía."),
-      ("¿Cuánto cuesta?", "Depende de la posición de cada muela. En tu valoración con Diagnóstico 360 ($400 MXN) te damos el costo antes de empezar.")]),
+      ("¿Cuánto cuesta?", "Depende de la posición de cada muela. En tu valoración con Diagnóstico 360 ($450 MXN en enero, con radiografías y limpieza) te damos el costo antes de empezar.")]),
 
 # ---------------------------------------------------------------- LIMPIEZA
 dict(path="/limpieza-dental/", crumb="Limpieza dental",

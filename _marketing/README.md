@@ -17,7 +17,7 @@ Guía para las tareas automáticas de marketing y para cualquiera que publique c
 - **Idiomas:** español e inglés: el doctor atiende en inglés. Se puede decir en Google, el sitio, WhatsApp y Doctoralia; en Facebook e Instagram NO se menciona.
 - **Pagos:** efectivo, tarjetas y transferencias. No hay asignación directa a aseguradoras de EE. UU.; se entrega papelería para reembolso.
 - **Precios confirmados (MXN salvo donde dice dólares; se publican como “desde”):**
-  - Consulta $250 · Valoración con Diagnóstico 360 $400
+  - Consulta $250 · Valoración con Diagnóstico 360 $400 (en ENERO de 2027: $450 e incluye consulta, radiografías y limpieza; lo pidió el doctor el 22 dic. Falta que diga el precio desde febrero)
   - Limpieza $500 · Extracción $800 · Extracción de terceros molares (muelas del juicio) $2,500
   - Endodoncia $3,000 · Alargamiento de corona $2,000
   - Corona de zirconia $3,900 SOLO iniciando antes del 31 de enero de 2027 (promoción); precio regular $5,500
@@ -37,6 +37,7 @@ Guía para las tareas automáticas de marketing y para cualquiera que publique c
 | Inicio | https://clinicadentaldrsantos.com/ | https://clinicadentaldrsantos.com/en/ |
 | Implantes | /implantes | /en/dental-implants/ |
 | Coronas | /coronas-de-zirconia/ | /en/zirconia-crowns/ |
+| Brackets y alineadores | /brackets-y-alineadores/ | /en/braces-and-aligners/ |
 | Carillas | /carillas | /en/veneers/ |
 | Blanqueamiento | /blanqueamiento | /en/teeth-whitening/ |
 | Endodoncia | /endodoncia/ | /en/root-canal/ |
