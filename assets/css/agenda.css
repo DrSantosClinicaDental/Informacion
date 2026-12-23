@@ -56,3 +56,4 @@
 .ag-aviso-envio{background:#fdecea;color:var(--coral-t);border-radius:12px;padding:12px 14px;font-size:.92rem}
 .ag-spin{display:inline-block;width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:ag-g .8s linear infinite;margin-right:8px;vertical-align:-3px}
 .ag-tip{font-size:.85rem;background:#fff;border-radius:10px;padding:10px 12px;margin:10px 0 0}
+.ag-error .btn-wa{display:flex;justify-content:center;margin-top:10px}

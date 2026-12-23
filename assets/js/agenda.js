@@ -1,10 +1,9 @@
 /* Agenda en línea — Clínica Dental Dr. Santos.
    Pasos: motivo → días y horario que se le facilitan → horarios disponibles → datos → listo.
-   El horario real viene de Google Calendar (Google Apps Script). Mientras no esté configurado
-   (API vacía) o si falla, la cita se envía como solicitud por FormSubmit y se confirma por WhatsApp. */
+   El horario real viene de Google Calendar (Google Apps Script) y la cita se guarda ahí mismo.
+   Si Google no responde, el paciente envía su cita por WhatsApp con los datos ya escritos. */
 (function () {
-  const API = ''; // ← URL de la aplicación web de Apps Script (termina en /exec)
-  const FORM = 'https://formsubmit.co/ajax/sebastian.roberto.santos@gmail.com';
+  const API = 'https://script.google.com/macros/s/AKfycbxq7iCLc8r9SqD0-2L080S1BU0gb4J2BkGJKbti5pYGY6v3ujrSEz05SyV6zjDlYcX8/exec'; // aplicación web de Apps Script
   const WA = '526147804673', TZ = 'America/Denver'; // Cd. Juárez usa la misma hora que El Paso (hora de la montaña)
   const DIRECCION = 'Av. Plutarco Elías Calles 315 Sur, Col. El Colegio, 32340 Cd. Juárez, Chih.';
   const MAPS = 'https://www.google.com/maps/dir/?api=1&destination=Clinica%20Dental%20Dr.%20Santos&destination_place_id=ChIJd_9GH7FZ54YRHD_Q8E2qVlM';
@@ -166,28 +165,18 @@
     err.textContent = ''; btn.disabled = true; btn.innerHTML = '<span class="ag-spin"></span>Agendando…';
     const datos = { nombre: f.nombre.trim(), telefono: tel, correo: (f.correo || '').trim(), notas: (f.notas || '').trim(), web: f.web, motivo: motivoFinal(), fecha: st.sel.fecha, hora: st.sel.hora, origen };
     let r = null;
-    if (API && !st.local) {
+    if (API) {
       try { const c = new AbortController(), tm = setTimeout(() => c.abort(), 25000); r = await (await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos), redirect: 'follow', signal: c.signal })).json(); clearTimeout(tm); } catch (e) { r = null; }
       if (r && !r.ok && r.error === 'ocupado') { btn.disabled = false; btn.textContent = 'Confirmar cita'; st.lista = []; err.innerHTML = 'Ese horario se acaba de ocupar. <button type="button" class="ag-link" data-ir="2">Elegir otro</button>'; buscar(); return; }
       if (r && !r.ok && r.error === 'limite') { btn.disabled = false; btn.textContent = 'Confirmar cita'; return (err.textContent = 'Ya recibimos varias citas con este número. Escríbenos por WhatsApp para ayudarte.'); }
       if (r && !r.ok) r = null;
     }
-    if (!r) { // respaldo: solicitud por correo, se confirma por WhatsApp
-      const campos = { _subject: `Solicitud de cita (${origen}) — ${datos.nombre}`, _honey: datos.web, _template: 'table', nombre: datos.nombre, telefono: datos.telefono, correo: datos.correo,
-        motivo: datos.motivo, fecha: largo(datos.fecha), hora: h12(datos.hora), comentarios: datos.notas, origen };
-      // FormSubmit a veces tarda más de un minuto: la petición sigue sola (keepalive) y el paciente ve su confirmación en máx. 5 s
-      const envio = fetch(FORM, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(campos) })
-        .then(x => x.json()).then(j => String(j.success) === 'true' ? 'ok' : 'falla').catch(() => 'falla');
-      const pronto = await Promise.race([envio, new Promise(res => setTimeout(() => res('espera'), 4000))]);
-      if (pronto === 'espera') envio.then(v => { if (v !== 'ok') { const a = root.querySelector('.ag-aviso-envio'); if (a) { a.hidden = false; a.innerHTML = `No pudimos confirmar el envío de tu solicitud. Para asegurar tu cita, <a href="https://wa.me/${WA}?text=${encodeURIComponent(`Hola, soy ${datos.nombre}. Quiero agendar el ${largo(datos.fecha)} a las ${h12(datos.hora)} (${datos.motivo}).`)}" target="_blank" rel="noopener">escríbenos por WhatsApp</a>.`; } } });
-      const enviado = pronto !== 'falla';
-      if (!enviado) { // último recurso: el envío normal de FormSubmit (como el formulario anterior)
-        if (modo === 'nueva' && root.dataset.conv) gt('event', 'conversion', { send_to: root.dataset.conv, value: 1.0, currency: 'MXN' });
-        const fm = Object.assign(document.createElement('form'), { method: 'POST', action: FORM.replace('/ajax/', '/') });
-        Object.entries({ ...campos, _next: location.origin + '/confirmacion.html', _captcha: 'false' }).forEach(([k, v]) => fm.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name: k, value: v })));
-        document.body.appendChild(fm); setTimeout(() => fm.submit(), 300); return;
-      }
-      r = { ok: true };
+    if (!r) { // Google no respondió: la cita no se guardó; se envía por WhatsApp con los datos ya escritos
+      const txt = `Hola, soy ${datos.nombre}. Quiero agendar una cita el ${largo(datos.fecha)} a las ${h12(datos.hora)} (${motivoVer()}).${datos.notas ? ' ' + datos.notas : ''}`;
+      btn.disabled = false; btn.textContent = 'Intentar de nuevo';
+      err.innerHTML = `No pudimos guardar tu cita en este momento. <a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" data-wa-respaldo>Enviarla por WhatsApp</a>`;
+      gt('event', 'agenda_error', { origen });
+      return;
     }
     st.fin = finHTML(r, datos); st.paso = 4; pintar(); root.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (modo === 'nueva' && root.dataset.conv) gt('event', 'conversion', { send_to: root.dataset.conv, value: 1.0, currency: 'MXN' });
