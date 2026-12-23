@@ -167,16 +167,31 @@ function avisarDiscord(c) {
   const datos = [`🦷 **Nueva cita — ${cuando}**`, `**Paciente:** ${md(c.nombre)} · ${telVer}`, `**Motivo:** ${md(String(c.motivo).replace(/ \(paciente\)/, ''))}`,
     c.notas ? `**Comentarios:** ${md(c.notas)}` : '', `**Origen:** ${md(c.origen)}`].filter(Boolean).join('\n');
   // Discord acepta máx. 2000 caracteres: los datos se recortan, el enlace de WhatsApp nunca
-  const mandar = texto => UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+  const texto = datos.slice(0, Math.max(300, 1880 - enlace.length)) + '\n' + enlace;
+  if (enviarDiscord_(url, texto)) return true;
+  // Discord a veces bloquea por unos minutos los servidores de Google (error 429 / 1015).
+  // El aviso se guarda y se reintenta cada minuto (función procesarColaDiscord, con su activador).
+  PropertiesService.getScriptProperties().setProperty('DISCORD_PEND_' + Date.now(), JSON.stringify({ t: texto, n: 0 }));
+  return false;
+}
+function enviarDiscord_(url, texto) {
+  const r = UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
     payload: JSON.stringify({ username: 'Agenda en línea', content: texto, flags: 4, allowed_mentions: { parse: [] } }) });
-  let r = mandar(datos.slice(0, Math.max(300, 1900 - enlace.length)) + '\n' + enlace);
-  if (r.getResponseCode() === 429) { Utilities.sleep(2000); r = mandar(datos.slice(0, 1500) + '\n' + enlace); }
-  if (r.getResponseCode() >= 300) { // segundo intento: sin enlace, para que al menos llegue el aviso
-    console.error('Discord respondió ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 500));
-    r = mandar(datos.slice(0, 1800) + `\nWhatsApp: ${telVer}`);
-    if (r.getResponseCode() >= 300) console.error('Discord (2.º intento) respondió ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 500));
+  if (r.getResponseCode() < 300) return true;
+  console.error('Discord respondió ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 300));
+  return false;
+}
+// La ejecuta un activador cada minuto: manda los avisos pendientes. Si no hay, termina al instante.
+function procesarColaDiscord() {
+  const p = PropertiesService.getScriptProperties(), todo = p.getProperties(), url = todo.DISCORD_WEBHOOK || '';
+  const pend = Object.keys(todo).filter(k => k.indexOf('DISCORD_PEND_') === 0).sort();
+  for (const k of pend) {
+    const it = JSON.parse(todo[k]), hora = Utilities.formatDate(new Date(+k.slice(13)), tz(), 'HH:mm');
+    if (enviarDiscord_(url, `⏱️ *Aviso con retraso (la cita se agendó a las ${hora})*\n` + it.t)) { p.deleteProperty(k); continue; }
+    if (++it.n >= 240) { p.deleteProperty(k); console.error('Aviso descartado tras 4 horas de intentos: ' + it.t.slice(0, 120)); }
+    else p.setProperty(k, JSON.stringify(it));
+    break; // si Discord sigue bloqueando, se intenta de nuevo en el siguiente minuto
   }
-  return r.getResponseCode() < 300;
 }
 
 // Si un aviso no llegó: ejecute esta función desde el editor. Vuelve a mandar a Discord
@@ -190,7 +205,7 @@ function reenviarAvisosRecientes() {
     const ini = ev.getStartTime();
     const ok = avisarDiscord({ nombre: campo('Paciente'), tel: ev.getTag('telefono') || campo('WhatsApp'), motivo: campo('Motivo'), notas: campo('Comentarios'),
       origen: ev.getTag('origen') + ' (reenviado)', fecha: fechaDe(ini), hora: Utilities.formatDate(ini, tz(), 'HH:mm') });
-    Logger.log(ev.getTitle() + ' → ' + (ok ? 'aviso reenviado ✓' : 'falló, vea los errores arriba'));
+    Logger.log(ev.getTitle() + ' → ' + (ok ? 'aviso reenviado ✓' : 'Discord no lo aceptó ahora; quedó pendiente y se reintenta cada minuto'));
   });
   if (!evs.length) Logger.log('No hay citas en línea creadas en los últimos 30 minutos.');
 }
