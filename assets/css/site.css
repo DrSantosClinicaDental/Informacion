@@ -235,3 +235,23 @@ p{margin:0 0 1em}
 
 .legal a{text-decoration:underline}
 .plan h2{letter-spacing:0}
+/* Auditoría dic-2026: botón principal = agenda en línea; inicio más corto */
+.btn-cta{background:#c9432c;color:#fff;box-shadow:0 8px 20px -10px rgba(201,67,44,.8)}
+.btn-cta:hover{background:#b83a25}
+.btn-line{background:transparent;color:var(--teal);border-color:var(--teal)}
+.hero .btn-ghost{color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+.hero-foto{margin:0;border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.hero-foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.bar-m .cta{background:#c9432c;color:#fff}
+.confianza{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:var(--mut)}
+.confianza li{display:flex;align-items:center;gap:6px}.confianza li::before{content:"✓";color:var(--teal);font-weight:700}
+@media (max-width:640px){
+  .tiles{grid-template-columns:1fr 1fr;gap:10px}
+  .tile{padding:14px}.tile p{display:none}.tile h3{font-size:.98rem;margin:8px 0 6px}.tile .go{font-size:.85rem}
+  .hero-art{margin-top:8px}.float-quote{display:none}
+}
+.bar-m a.cta{flex-direction:row;gap:8px;font-size:.95rem}
+.bar-m a.cta+a.wa{flex-direction:column;gap:2px;font-size:.78rem}
+@media (max-width:640px){.tile{flex-direction:column;align-items:flex-start;gap:6px}.tile h3{flex:none}.route{display:none}}
+.page-hero .confianza{color:rgba(255,255,255,.88)}.page-hero .confianza li::before{color:#8ee6b8}.page-hero .confianza li:first-child::before{content:none}

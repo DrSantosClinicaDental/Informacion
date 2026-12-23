@@ -20,6 +20,7 @@ ICON = {
  "wa": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>',
  "phone": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
  "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+ "cal": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg>',
  "check": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
  "pain": '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 6c-3-2.5-8-3-10.5-.8S3 11.5 4 15c1 3.2 2.5 5 3 9s1.3 6 2.8 6 2-3.3 2.6-6.5S13.8 19 16 19s2.4 1.3 3 4.5 1 6.5 2.6 6.5 2.3-2 2.8-6 2-5.8 3-9-.1-7.6-2.5-9.8S19 3.5 16 6z"/><path d="M24 3l2 3M28 8l-3 1M8 3 6 6"/></svg>',
  "implant": '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h14c1 0 2 1 1.6 2.5L23 11H9L7.4 6.5C7 5 8 4 9 4z"/><path d="M12 11v3h8v-3M13 14h6l-1 14h-4z"/><path d="M12.5 18h7M12.8 22h6.4"/></svg>',
@@ -68,6 +69,10 @@ def layout(L, path, title, desc, body, alt=None, faq=None, crumb=None, noindex=F
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     verify = '<meta name="google-site-verification" content="xyeJJTvvOo68bhuf375WYLqLHYxQ3wFQsYK5HRERKW4">' if path == "/" else ""
     nav = "".join(f'<a href="{h}" class="hide-m">{e(n)}</a>' for h, n in T["nav"])
+    agendar_top = (f'<a class="btn btn-cta" href="/agenda">{ICON["cal"]}<span>{T["book_short"]}</span></a>' if L == "es"
+                   else f'<a class="btn btn-wa" href="{wa(T["wa_default"])}" target="_blank" rel="noopener">{ICON["wa"]}<span>{T["book_short"]}</span></a>')
+    barra = (f'<a class="cta" href="/agenda">{ICON["cal"]} Agendar</a><a class="wa" href="{wa(T["wa_default"])}" target="_blank" rel="noopener">{ICON["wa"]} WhatsApp</a><a href="tel:+526147804673">{ICON["phone"]}{T["call"]}</a>' if L == "es"
+             else f'<a class="wa" href="{wa(T["wa_default"])}" target="_blank" rel="noopener">{ICON["wa"]} WhatsApp</a><a href="tel:+526147804673">{ICON["phone"]}{T["call"]}</a><a href="{DIRECTIONS}" target="_blank" rel="noopener">{ICON["pin"]}{T["directions"]}</a>')
     notice = f'<div class="notice teal" data-from="2026-12-15" data-until="2027-01-02"{hid("2026-12-15", "2027-01-02")}><div class="wrap">{T["closure"]}</div></div>'
     return f"""<!DOCTYPE html>
 <html lang="{L}">
@@ -93,7 +98,7 @@ def layout(L, path, title, desc, body, alt=None, faq=None, crumb=None, noindex=F
 <header class="top"><div class="wrap">
 <a class="logo" href="{T["home_path"]}"><img src="/logo.png" alt="{e(T["brand"])}" width="160" height="40"></a>
 <nav class="nav" aria-label="{T["menu"]}">{nav}<a class="lang" href="{switch}" hreflang="{"en" if L == "es" else "es"}">{T["switch"]}</a>
-<a class="btn btn-wa" href="{wa(T["wa_default"])}" target="_blank" rel="noopener">{ICON["wa"]}<span>{T["book_short"]}</span></a></nav>
+{agendar_top}</nav>
 </div></header>
 {notice}
 <main id="main">
@@ -101,9 +106,7 @@ def layout(L, path, title, desc, body, alt=None, faq=None, crumb=None, noindex=F
 </main>
 {footer(L)}
 <nav class="bar-m" aria-label="{T["quick"]}">
-<a class="wa" href="{wa(T["wa_default"])}" target="_blank" rel="noopener">{ICON["wa"]} WhatsApp</a>
-<a href="tel:+526147804673">{ICON["phone"]}{T["call"]}</a>
-<a href="{DIRECTIONS}" target="_blank" rel="noopener">{ICON["pin"]}{T["directions"]}</a>
+{barra}
 </nav>
 <script src="/assets/js/site.js?v={VERSION}" defer></script>
 </body>
@@ -126,6 +129,10 @@ def footer(L):
 # ------------------------------------------------------------------ bloques
 def btns(L, wa_text, light=False):
     T = UI[L]
+    if L == "es":
+        return (f'<div class="btns"><a class="btn btn-cta" href="/agenda">{ICON["cal"]}{T["book_online"]}</a>'
+                f'<a class="btn {"btn-ghost" if light else "btn-line"}" href="{wa(wa_text)}" target="_blank" rel="noopener">{ICON["wa"]}WhatsApp</a></div>'
+                f'<p class="reassure">{T["reassure"]}</p>')
     return (f'<div class="btns"><a class="btn btn-wa" href="{wa(wa_text)}" target="_blank" rel="noopener">{ICON["wa"]}{T["book"]}</a>'
             f'<a class="btn {"btn-ghost" if light else "btn-dark"}" href="tel:+526147804673">{ICON["phone"]}{T["call"]} 614 780 4673</a></div>'
             f'<p class="reassure">{T["reassure"]}</p>')
@@ -162,10 +169,11 @@ def visit_block(L, photos=True):
 {ph}
 </div></section>"""
 
-def faq_block(L, items, title=None):
+def faq_block(L, items, title=None, mas=False):
     T = UI[L]
     qs = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in items)
-    return f'<section class="sec" id="preguntas"><div class="wrap"><div class="sec-head"><h2>{title or T["faq_title"]}</h2></div><div class="faq">{qs}</div></div></section>'
+    link = '<p style="margin-top:14px"><a href="/Preguntas">Ver todas las preguntas →</a></p>' if mas and L == "es" else ""
+    return f'<section class="sec" id="preguntas"><div class="wrap"><div class="sec-head"><h2>{title or T["faq_title"]}</h2></div><div class="faq">{qs}</div>{link}</div></section>'
 
 def cta_block(L, wa_text, title=None, text=None):
     T = UI[L]
@@ -195,7 +203,7 @@ def home(L):
     ext = lambda h: ' target="_blank" rel="noopener"' if h.startswith("http") else ""
     tiles = "".join(f'<a class="tile" href="{e(href)}"{ext(href)}><span class="ico">{ICON[ic]}</span><h3>{e(t)}</h3><p>{e(d)}</p><span class="go">{e(go)} →</span></a>' for ic, t, d, go, href in H["tiles"])
     rungs = "".join(f'<div class="rung"><div><b>{e(t)}</b><span>{e(d)}</span></div><div class="bar" style="width:{w}%"></div></div>' for t, d, w in H["ladder"])
-    quotes = "".join(quote_html(REVIEWS[k], L) for k in ("rafael", "jaqueline", "annalise", "rubi"))
+    quotes = "".join(quote_html(REVIEWS[k], L) for k in ("jaqueline", "annalise"))
     steps = "".join(f'<div class="step"><h3>{e(t)}</h3><p class="muted">{e(d)}</p>{f"<span class=price>{e(pr)}</span>" if pr else ""}</div>' for t, d, pr in H["steps"])
     plan = "".join(f'<li><span class="n">{i+1}</span><b>{e(t)}</b><span class="tag {"ok" if ok else ""}">{e(tag)}</span></li>' for i, (t, tag, ok) in enumerate(H["plan_items"]))
     ep_ticks = "".join(f'<li>{ICON["check"]}<span>{x}</span></li>' for x in H["ep_ticks"])
@@ -209,8 +217,7 @@ def home(L):
 <div class="creds"><span>{ICON["cert"]}{T["cred_doc"]}</span><span>{ICON["car"]}{T["cred_bridge"]}</span><span>{ICON["card"]}{T["cred_pay"]}</span></div>
 </div>
 <div class="hero-art">
-<div class="plan" aria-label="{T["plan_alt"]}"><h2>{T["plan_title"]} <small>{T["plan_sample"]}</small></h2><ol>{plan}</ol>
-<div class="sum"><span>{T["plan_sum"]}</span><span>✓</span></div><p class="note">{T["plan_note"]}</p></div>
+<figure class="hero-foto"><img src="/img/web/sala-de-espera-2.webp" alt="{e(PHOTOS[2][1][L])}" width="1400" height="1050" fetchpriority="high"></figure>
 <div class="float-quote">“{e(REVIEWS["rafael"]["en" if L == "en" else "es_short"])}”<b>{REVIEWS["rafael"]["name"]} · {T["google_review"]}</b></div>
 </div>
 </div></section>
@@ -228,11 +235,7 @@ def home(L):
 <div class="steps">{steps}</div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-<div class="sec-head"><span class="kicker">{H["ladder_kicker"]}</span><h2>{H["ladder_title"]}</h2><p>{H["ladder_sub"]}</p></div>
-<div class="ladder">{rungs}</div>
-<p class="small muted" style="margin-top:14px">{H["ladder_note"]}</p>
-</div></section>
+
 
 <section class="sec cream" id="opiniones"><div class="wrap">
 <div class="sec-head"><span class="kicker">{H["rev_kicker"]}</span><h2>{H["rev_title"]}</h2></div>
@@ -243,7 +246,7 @@ def home(L):
 <section class="sec"><div class="wrap doc">
 <div class="doc-card"><div class="monogram">DS</div><h3 style="color:#fff;font-size:1.4rem">{H["doc_name"]}</h3><p style="color:#cfe5e8">{H["doc_role"]}</p>
 <dl><dt>{H["doc_uni_l"]}</dt><dd>{H["doc_uni"]}</dd><dt>{H["doc_ced_l"]}</dt><dd>15499482 · <a href="https://www.cedulaprofesional.sep.gob.mx/" target="_blank" rel="noopener">{H["doc_verify"]}</a></dd></dl></div>
-<div><span class="kicker">{H["doc_kicker"]}</span><h2>{H["doc_title"]}</h2><p class="muted">{H["doc_text"]}</p>{quote_html(REVIEWS["carolina"], L)}</div>
+<div><span class="kicker">{H["doc_kicker"]}</span><h2>{H["doc_title"]}</h2><p class="muted">{H["doc_text"]}</p></div>
 </div></section>
 
 <section class="sec ep"><div class="wrap">
@@ -252,8 +255,8 @@ def home(L):
 <div class="route">{route_svg(L)}</div>
 </div></section>
 
-{visit_block(L)}
-{faq_block(L, H["faq"])}
+{visit_block(L, photos=False)}
+{faq_block(L, H["faq"][:4], mas=True)}
 {cta_block(L, T["wa_default"])}
 """
     return layout(L, H["path"], H["title"], H["desc"], body, alt=H["alt"], faq=H["faq"])
@@ -296,7 +299,8 @@ def agenda():
     L = "es"; T = UI[L]; A = AGENDA
     motivos = e(json.dumps(A["motivos"], ensure_ascii=False))
     body = f"""
-<section class="page-hero"><div class="wrap"><div><p class="crumbs"><a href="/">Inicio</a> / Agenda</p><h1>{A["h1"]}</h1><p class="lead">{A["intro"]}</p></div><div></div></div></section>
+<section class="page-hero"><div class="wrap"><div><p class="crumbs"><a href="/">Inicio</a> / Agenda</p><h1>{A["h1"]}</h1><p class="lead">{A["intro"]}</p>
+<ul class="confianza">{"".join(f"<li>{e(x)}</li>" for x in A["trust"])}</ul></div><div></div></div></section>
 <section class="sec" style="padding-top:28px"><div class="wrap cols">
 <div><div class="ag" data-agenda="nueva" data-conv="AW-17076577011/ZVOZCNqAqpIbEPPF384_" data-motivos="{motivos}"><noscript>Para agendar en línea activa JavaScript, o escríbenos por WhatsApp.</noscript></div>
 <p class="muted small" style="margin-top:16px">{A["wa_alt"]} <a href="{wa(T["wa_default"])}" target="_blank" rel="noopener">WhatsApp 614 780 4673</a></p></div>

@@ -16,7 +16,7 @@ IG = "https://www.instagram.com/dr.sebastiansantos/"
 DIRECTIONS = "https://www.google.com/maps/dir/?api=1&destination=Clinica%20Dental%20Dr.%20Santos&destination_place_id=ChIJd_9GH7FZ54YRHD_Q8E2qVlM"
 MAP_EMBED = "https://maps.google.com/maps?q=31.7342347,-106.440706&z=16&output=embed"
 REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJd_9GH7FZ54YRHD_Q8E2qVlM"
-VERSION = "20261217c"
+VERSION = "20261222"
 TODAY = "2026-12-17"
 
 def wa_link(text):
@@ -28,10 +28,10 @@ UI = {
   home="Inicio", home_path="/",
   nav=[("/#tratamientos", "Tratamientos"), ("/pacientes-de-el-paso/", "Desde El Paso"), ("/#opiniones", "Opiniones"), ("/#ubicacion", "Ubicación")],
   switch="English",
-  closure="Vacaciones de fin de año: cerramos del 24 de diciembre al 2 de enero y regresamos el 3 de enero. Agenda a más tardar el 23 por WhatsApp.",
+  closure="Vacaciones de fin de año: cerramos del 24 de diciembre al 2 de enero y regresamos el 3 de enero. Agenda a más tardar el 23 o aparta desde ya tu cita para enero.",
   wa_default="Hola, quiero agendar una valoración.",
-  book="Agendar por WhatsApp", book_short="Agendar", call="Llamar",
-  reassure="Agenda en un minuto por WhatsApp · Solo con cita previa",
+  book="Agendar por WhatsApp", book_short="Agendar", call="Llamar", book_online="Agenda tu cita en línea",
+  reassure="Eliges día y hora en menos de un minuto · Solo con cita previa",
   directions="Cómo llegar", directions_long="Abrir en Google Maps",
   quick="Acciones rápidas", menu="Menú principal", skip="Saltar al contenido",
   brand="Clínica Dental Dr. Santos",
@@ -51,7 +51,7 @@ UI = {
   hours="Horario", parking="Estacionamiento sobre la calle José Borunda, a unos pasos.",
   appt_only="Atención solo con cita previa. Escríbenos y te confirmamos tu horario por WhatsApp.",
   map_title="Mapa de la Clínica Dental Dr. Santos", faq_title="Preguntas frecuentes",
-  cta_title="Da el primer paso hoy", cta_text="Escríbenos por WhatsApp, cuéntanos qué te pasa y te ayudamos a apartar tu valoración.",
+  cta_title="Da el primer paso hoy", cta_text="Elige el día y la hora que mejor te queden. ¿Tienes dudas? Escríbenos por WhatsApp.",
   rating="4.8 en Google · 19 reseñas",
   cred_doc="Céd. Prof. 15499482 · UACJ", cred_bridge="Te recogemos en el puente si vienes de El Paso", cred_pay="Efectivo, tarjeta o transferencia",
   plan_alt="Ejemplo de un plan de tratamiento con prioridades", plan_title="Tu plan de tratamiento", plan_sample="Ejemplo",
@@ -146,14 +146,14 @@ HOME = {
   title="Dentista en Ciudad Juárez | Clínica Dental Dr. Santos",
   desc="Dentista en Ciudad Juárez con 4.8 estrellas en Google. Valoración con Diagnóstico 360 por $400 MXN y plan con costos antes de empezar. Implantes, coronas, endodoncia y más.",
   h1="Tu dentista en Ciudad Juárez, <em>cuidadoso y sin sorpresas en el precio</em>",
-  lead="Antes de cualquier tratamiento te hacemos una valoración con Diagnóstico 360 ($400 MXN) y te explicamos tus opciones con su costo. Tú decides con calma.",
+  lead="Valoración con Diagnóstico 360 por $400 MXN: revisamos tu boca y te explicamos tus opciones con su costo antes de empezar. Tú decides con calma.",
   plan_items=[("Valoración con Diagnóstico 360", "Hoy · $400", True), ("Resina en una muela", "Prioridad", False),
               ("Limpieza dental", "Este mes", False), ("Blanqueamiento", "Opcional", False)],
   promo="Blanqueamiento sin lámpara ni calor a $2,400 MXN, solo hasta el 23 de diciembre.", promo_href="/blanqueamiento",
   need_kicker="¿Qué necesitas?", need_title="Empieza por lo que te pasa",
   need_sub="Elige tu caso y te explicamos el tratamiento, cómo es el proceso y qué esperar.",
   tiles=[
-   ("pain", "Me duele un diente", "Dolor que no se quita, sensibilidad o encía inflamada. Escríbenos y buscamos el primer espacio.", "Pedir cita", wa_link("Hola, tengo dolor en un diente y quiero una cita lo antes posible.")),
+   ("pain", "Me duele un diente", "Dolor, sensibilidad o encía inflamada: agenda el primer espacio.", "Pedir cita", "/agenda"),
    ("implant", "Me falta un diente", "Implantes para volver a masticar y sonreír con seguridad.", "Implantes", "/implantes"),
    ("crown", "Tengo un diente roto", "Coronas de zirconia, sin metal y del tono de tus dientes.", "Coronas", "/coronas-de-zirconia/"),
    ("wisdom", "Muelas del juicio", "Extracción con anestesia local y explicación de cada paso.", "Extracción", "/extraccion-muelas-del-juicio/"),
@@ -163,7 +163,7 @@ HOME = {
   need_more='También: <a href="/carillas">carillas</a>, <a href="/endodoncia/">endodoncia</a>, resinas, ortodoncia (brackets) y guardas oclusales.',
   visit1_kicker="Tu primera visita", visit1_title="Así de sencillo es empezar",
   visit1_sub="Primero entiendes qué tienes y cuánto cuesta; después decides.",
-  steps=[("Escríbenos por WhatsApp", "Cuéntanos qué te pasa y elige día y hora. Te confirmamos tu cita por WhatsApp.", ""),
+  steps=[("Agenda en línea", "Elige el día y la hora que te queden mejor. Toma menos de un minuto.", ""),
          ("Valoración con Diagnóstico 360", "Revisión completa de tu boca y un diagnóstico claro de lo que necesitas.", "$400 MXN"),
          ("Tu plan con costos", "Te explicamos tus opciones, qué es urgente y qué puede esperar, y el precio de cada tratamiento.", "")],
   ladder_kicker="Prevención", ladder_title="Atender a tiempo cuesta menos",
@@ -255,6 +255,7 @@ SERVICES = {"es": SERVICES_ES, "en": SERVICES_EN}
 AGENDA = dict(
  title="Agenda tu cita | Clínica Dental Dr. Santos, Ciudad Juárez",
  desc="Agenda en línea tu valoración con Diagnóstico 360 ($400 MXN): elige día y hora en menos de un minuto. Atención solo con cita previa en Ciudad Juárez.",
+ trust=["★★★★★ 4.8 en Google · 19 reseñas", "Cirujano Dentista UACJ · Céd. 15499482", "Valoración $400 MXN con plan y costos"],
  h1="Agenda tu cita",
  intro="Elige el día y la hora que mejor te queden. Toma menos de un minuto y tu cita queda en nuestra agenda.",
  wa_alt="¿Prefieres que te ayudemos? Escríbenos por WhatsApp y te proponemos día y hora.",
