@@ -91,8 +91,10 @@ function icsDe(q) {
 function doGet(e) {
   if (e && e.parameter && e.parameter.ics) {
     const ics = icsDe(e.parameter);
-    return ics ? ContentService.createTextOutput(ics).setMimeType(ContentService.MimeType.ICAL).downloadAsFile('cita-dental.ics')
-      : ContentService.createTextOutput('Enlace no válido');
+    if (!ics) return ContentService.createTextOutput('Enlace no válido');
+    const out = ContentService.createTextOutput(ics).setMimeType(ContentService.MimeType.ICAL);
+    // iPhone (Safari) abre "Agregar al calendario" solo si el archivo NO viene como descarga; Android sí lo necesita como descarga
+    return e.parameter.ics === 'ios' ? out : out.downloadAsFile('cita-dental.ics');
   }
   try {
     if (ZONAS_OK.indexOf(tz()) < 0) return json({ ok: false, error: 'zona', msg: 'Configure la zona horaria del proyecto: America/Denver' });
@@ -161,12 +163,36 @@ function avisarDiscord(c) {
   const telVer = `${c.tel.slice(0, 3)} ${c.tel.slice(3, 6)} ${c.tel.slice(6)}`;
   const saludo = `Hola ${String(c.nombre).split(' ')[0]}, le saluda la ${CONFIG.NOMBRE}. Le confirmamos su cita el ${cuando.replace(',', ' a las')}\n\n` + // la hora ya termina en "a. m." o "p. m."
     `${CONFIG.MENSAJE_LLEGADA}\n\n¡Le esperamos!`;
-  const contenido = [`🦷 **Nueva cita — ${cuando}**`, `**Paciente:** ${md(c.nombre)} · ${telVer}`, `**Motivo:** ${md(String(c.motivo).replace(/ \(paciente\)/, ''))}`,
-    c.notas ? `**Comentarios:** ${md(c.notas)}` : '', `**Origen:** ${md(c.origen)}`,
-    `👉 [Confirmar por WhatsApp](https://wa.me/52${c.tel}?text=${encodeURIComponent(saludo)})`].filter(Boolean).join('\n');
-  const r = UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-    payload: JSON.stringify({ username: 'Agenda en línea', content: contenido.slice(0, 1990), flags: 4, allowed_mentions: { parse: [] } }) });
+  const enlace = `👉 [Confirmar por WhatsApp](https://wa.me/52${c.tel}?text=${encodeURIComponent(saludo)})`;
+  const datos = [`🦷 **Nueva cita — ${cuando}**`, `**Paciente:** ${md(c.nombre)} · ${telVer}`, `**Motivo:** ${md(String(c.motivo).replace(/ \(paciente\)/, ''))}`,
+    c.notas ? `**Comentarios:** ${md(c.notas)}` : '', `**Origen:** ${md(c.origen)}`].filter(Boolean).join('\n');
+  // Discord acepta máx. 2000 caracteres: los datos se recortan, el enlace de WhatsApp nunca
+  const mandar = texto => UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    payload: JSON.stringify({ username: 'Agenda en línea', content: texto, flags: 4, allowed_mentions: { parse: [] } }) });
+  let r = mandar(datos.slice(0, Math.max(300, 1900 - enlace.length)) + '\n' + enlace);
+  if (r.getResponseCode() === 429) { Utilities.sleep(2000); r = mandar(datos.slice(0, 1500) + '\n' + enlace); }
+  if (r.getResponseCode() >= 300) { // segundo intento: sin enlace, para que al menos llegue el aviso
+    console.error('Discord respondió ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 500));
+    r = mandar(datos.slice(0, 1800) + `\nWhatsApp: ${telVer}`);
+    if (r.getResponseCode() >= 300) console.error('Discord (2.º intento) respondió ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 500));
+  }
   return r.getResponseCode() < 300;
+}
+
+// Si un aviso no llegó: ejecute esta función desde el editor. Vuelve a mandar a Discord
+// las citas en línea creadas en los últimos 30 minutos.
+function reenviarAvisosRecientes() {
+  const desde = Date.now() - 30 * 60000, ahora = new Date();
+  const evs = calendario().getEvents(new Date(ahora.getTime() - 86400000), new Date(ahora.getTime() + CONFIG.DIAS_MAX * 86400000))
+    .filter(ev => ev.getTag('origen') && ev.getDateCreated().getTime() >= desde);
+  evs.forEach(ev => {
+    const d = ev.getDescription(), campo = k => ((d.match(new RegExp('^' + k + ': (.*)$', 'm')) || [])[1] || '').trim();
+    const ini = ev.getStartTime();
+    const ok = avisarDiscord({ nombre: campo('Paciente'), tel: ev.getTag('telefono') || campo('WhatsApp'), motivo: campo('Motivo'), notas: campo('Comentarios'),
+      origen: ev.getTag('origen') + ' (reenviado)', fecha: fechaDe(ini), hora: Utilities.formatDate(ini, tz(), 'HH:mm') });
+    Logger.log(ev.getTitle() + ' → ' + (ok ? 'aviso reenviado ✓' : 'falló, vea los errores arriba'));
+  });
+  if (!evs.length) Logger.log('No hay citas en línea creadas en los últimos 30 minutos.');
 }
 
 // Ejecute esta función desde el editor para mandar un aviso de prueba a Discord.

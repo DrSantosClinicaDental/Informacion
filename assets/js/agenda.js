@@ -132,12 +132,11 @@
     st.ics = ics;
     // El archivo .ics servido desde internet lo abren el Calendario del iPhone y el de Samsung / Android sin apps extra.
     const icsURL = API ? API + '?' + new URLSearchParams({ ics: 1, ini, fin, motivo: motivoVer(), conf: conf ? 1 : 0 }) : '';
-    const boton = (ico, txt, tipo) => icsURL ? `<a class="btn ${tipo === 'apple' ? 'btn-dark' : 'ag-btn-claro'}" href="${icsURL}" data-rec="${tipo}">${ico}${txt}</a>`
+    const boton = (ico, txt, tipo) => icsURL ? `<a class="btn ${tipo === 'apple' ? 'btn-dark' : 'ag-btn-claro'}" href="${tipo === 'apple' ? icsURL.replace('ics=1', 'ics=ios') : icsURL}" data-rec="${tipo}">${ico}${txt}</a>`
       : `<button type="button" class="btn ${tipo === 'apple' ? 'btn-dark' : 'ag-btn-claro'} ag-ics" data-rec="${tipo}">${ico}${txt}</button>`;
     const cal = `<div class="ag-recordar"><b>Pon un recordatorio en tu celular</b>
       <div class="ag-btns">${boton(APPLE, 'iPhone', 'apple')}${boton(ANDROID, 'Android / Samsung', 'android')}</div>
-      <small>Te avisa un día antes y 2 horas antes. ¿Usas Google Calendar? <a href="${g}" target="_blank" rel="noopener" data-rec="google">Agrégalo ahí</a>.</small>
-      ${icsURL ? '' : '<p class="ag-tip" hidden>En iPhone: toca <b>Descargar</b> y luego abre el archivo desde las descargas de Safari (flecha azul) para agregarlo a tu Calendario.</p>'}</div>`;
+      <small>Te avisa un día antes y 2 horas antes. ¿Usas Google Calendar? <a href="${g}" target="_blank" rel="noopener" data-rec="google">Agrégalo ahí</a>.</small>      ${icsURL ? '' : '<p class="ag-tip" hidden>En iPhone: toca <b>Descargar</b> y luego abre el archivo desde las descargas de Safari (flecha azul) para agregarlo a tu Calendario.</p>'}</div>`;
     return `<div class="ag-listo"><div class="ag-ok">${conf ? '✓' : '✉'}</div>
       <h2>${conf ? '¡Tu cita quedó agendada!' : '¡Recibimos tu solicitud!'}</h2>
       <p class="ag-fecha">${esc(fecha[0].toUpperCase() + fecha.slice(1))}</p><p class="ag-muted">${esc(motivoVer())}</p>
