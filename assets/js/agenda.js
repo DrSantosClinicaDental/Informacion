@@ -131,9 +131,14 @@
       'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Mañana tienes tu cita dental', 'END:VALARM',
       'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Tu cita dental es en 2 horas', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     st.ics = ics;
+    // El archivo .ics servido desde internet lo abren el Calendario del iPhone y el de Samsung / Android sin apps extra.
+    const icsURL = API ? API + '?' + new URLSearchParams({ ics: 1, ini, fin, motivo: motivoVer(), conf: conf ? 1 : 0 }) : '';
+    const boton = (ico, txt, tipo) => icsURL ? `<a class="btn ${tipo === 'apple' ? 'btn-dark' : 'ag-btn-claro'}" href="${icsURL}" data-rec="${tipo}">${ico}${txt}</a>`
+      : `<button type="button" class="btn ${tipo === 'apple' ? 'btn-dark' : 'ag-btn-claro'} ag-ics" data-rec="${tipo}">${ico}${txt}</button>`;
     const cal = `<div class="ag-recordar"><b>Pon un recordatorio en tu celular</b>
-      <div class="ag-btns"><button type="button" class="btn btn-dark ag-ics">${APPLE}iPhone (Apple)</button><a class="btn ag-btn-claro" href="${g}" target="_blank" rel="noopener">${ANDROID}Android (Google)</a></div>
-      <small>Te avisa un día antes y 2 horas antes.</small></div>`;
+      <div class="ag-btns">${boton(APPLE, 'iPhone', 'apple')}${boton(ANDROID, 'Android / Samsung', 'android')}</div>
+      <small>Te avisa un día antes y 2 horas antes. ¿Usas Google Calendar? <a href="${g}" target="_blank" rel="noopener" data-rec="google">Agrégalo ahí</a>.</small>
+      ${icsURL ? '' : '<p class="ag-tip" hidden>En iPhone: toca <b>Descargar</b> y luego abre el archivo desde las descargas de Safari (flecha azul) para agregarlo a tu Calendario.</p>'}</div>`;
     return `<div class="ag-listo"><div class="ag-ok">${conf ? '✓' : '✉'}</div>
       <h2>${conf ? '¡Tu cita quedó agendada!' : '¡Recibimos tu solicitud!'}</h2>
       <p class="ag-fecha">${esc(fecha[0].toUpperCase() + fecha.slice(1))}</p><p class="ag-muted">${esc(motivoVer())}</p>
@@ -206,12 +211,13 @@
   });
   root.addEventListener('submit', e => { e.preventDefault(); enviar(e.target); });
   root.addEventListener('click', e => {
-    if (!e.target.closest('.ag-ics') || !st.ics) return;
-    const url = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(st.ics);
-    if (esIOS) { location.href = url; return; }
-    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([st.ics], { type: 'text/calendar' })), download: 'cita-dr-santos.ics' });
-    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
-    gt('event', 'agenda_recordatorio', { tipo: 'apple' });
+    const r = e.target.closest('[data-rec]'); if (!r) return;
+    gt('event', 'agenda_recordatorio', { tipo: r.dataset.rec });
+    if (!r.classList.contains('ag-ics') || !st.ics) return; // con Apps Script, el enlace entrega el archivo desde internet
+    // Mientras no esté conectado Apps Script: se descarga el archivo generado en la página
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([st.ics], { type: 'text/calendar' })), download: 'cita-dental.ics' });
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    if (esIOS) { const t = root.querySelector('.ag-tip'); if (t) t.hidden = false; }
   });
   if (modo === 'proxima' && qs.get('cita')) { const p = PROXIMAS.find(x => x.id === qs.get('cita')); if (p) { st.prox = p; st.en = p.en; } }
   pintar();

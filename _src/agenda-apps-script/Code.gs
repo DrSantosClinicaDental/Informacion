@@ -20,7 +20,7 @@ const CONFIG = {
   DIAS_MAX: 240,                         // hasta cuántos días adelante se puede agendar
   OFRECER_POR_PERIODO: 1,                // horarios que se ofrecen por periodo y día (máximo 3 por día)
   CERRADO: [['2026-12-24', '2027-01-02']], // fechas sin citas (inclusive), formato AAAA-MM-DD
-  CORREO_AVISO: 'sebastian.roberto.santos@gmail.com', // a quién avisar de cada cita nueva
+  CORREO_AVISO: '',                      // a quién avisar de cada cita nueva; vacío = la cuenta de Google donde se instaló
   INVITAR_PACIENTE: true,                // si el paciente deja correo, Google Calendar le manda la invitación
   NOMBRE: 'Clínica Dental Dr. Santos',
   DIRECCION: 'Av. Plutarco Elías Calles 315 Sur, Col. El Colegio, 32340 Cd. Juárez, Chih.',
@@ -64,8 +64,31 @@ function horariosDia(f, oc, dur) {
   return out;
 }
 
+// ---------- GET ?ics=1: archivo de calendario para el recordatorio del paciente ----------
+// El Calendario del iPhone y el de Samsung / Android solo agregan el evento si el archivo viene de internet.
+function icsDe(q) {
+  const ini = new Date(q.ini), fin = new Date(q.fin || (new Date(q.ini).getTime() + 3600e3));
+  if (isNaN(ini) || isNaN(fin) || fin <= ini || fin - ini > 6 * 3600e3) return null;
+  const limpio = s => String(s || '').replace(/[^\wÁÉÍÓÚÜÑáéíóúüñ ,.()\/-]/g, '').slice(0, 60);
+  const conf = q.conf === '1', z = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const esc = s => s.replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\\;');
+  const titulo = `Cita dental${conf ? '' : ' (por confirmar)'}: ${limpio(q.motivo) || 'consulta'} — ${CONFIG.NOMBRE}`;
+  const nota = conf ? `Para cambiar o cancelar: WhatsApp ${CONFIG.WHATSAPP}` : `Te confirmamos el horario por WhatsApp (${CONFIG.WHATSAPP}).`;
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Clinica Dental Dr Santos//Agenda//ES', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    `UID:${z(ini)}-${Utilities.getUuid()}@clinicadentaldrsantos.com`, `DTSTAMP:${z(new Date())}`, `DTSTART:${z(ini)}`, `DTEND:${z(fin)}`,
+    `SUMMARY:${esc(titulo)}`, `DESCRIPTION:${esc(nota)}`, `LOCATION:${esc(CONFIG.DIRECCION)}`,
+    'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Mañana tienes tu cita dental', 'END:VALARM',
+    'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Tu cita dental es en 2 horas', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+}
+
 // ---------- GET: horarios para mostrar ----------
 function doGet(e) {
+  if (e && e.parameter && e.parameter.ics) {
+    const ics = icsDe(e.parameter);
+    return ics ? ContentService.createTextOutput(ics).setMimeType(ContentService.MimeType.ICAL).downloadAsFile('cita-dental.ics')
+      : ContentService.createTextOutput('Enlace no válido');
+  }
   try {
     if (ZONAS_OK.indexOf(tz()) < 0) return json({ ok: false, error: 'zona', msg: 'Configure la zona horaria del proyecto: America/Denver' });
     const q = e.parameter || {};
@@ -111,7 +134,7 @@ function doPost(e) {
     try { ev.setColor(origen.indexOf('QR') >= 0 ? CalendarApp.EventColor.CYAN : CalendarApp.EventColor.GREEN); } catch (x) {}
     cache.put(kTel, String(+(cache.get(kTel) || 0) + 1), 21600); cache.put(kMin, String(+(cache.get(kMin) || 0) + 1), 120);
     try {
-      MailApp.sendEmail({ to: CONFIG.CORREO_AVISO, subject: `Nueva cita: ${motivo} — ${Utilities.formatDate(ini, tz(), "dd/MM/yyyy HH:mm")} — ${nombre}`,
+      MailApp.sendEmail({ to: CONFIG.CORREO_AVISO || Session.getEffectiveUser().getEmail(), subject: `Nueva cita: ${motivo} — ${Utilities.formatDate(ini, tz(), "dd/MM/yyyy HH:mm")} — ${nombre}`,
         body: `${desc}\n\nOrigen: ${origen}\nYa está en su Google Calendar.` });
     } catch (x) {}
     return json({ ok: true, inicio: ini.toISOString(), fin: fin.toISOString(), invitado: !!opts.guests });

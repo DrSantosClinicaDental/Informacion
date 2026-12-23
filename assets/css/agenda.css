@@ -55,3 +55,4 @@
 .ag-recordar .ag-btns{margin:12px 0 8px}.ag-recordar .btn{min-width:190px}.ag-recordar .btn svg{width:20px;height:20px}
 .ag-aviso-envio{background:#fdecea;color:var(--coral-t);border-radius:12px;padding:12px 14px;font-size:.92rem}
 .ag-spin{display:inline-block;width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:ag-g .8s linear infinite;margin-right:8px;vertical-align:-3px}
+.ag-tip{font-size:.85rem;background:#fff;border-radius:10px;padding:10px 12px;margin:10px 0 0}
