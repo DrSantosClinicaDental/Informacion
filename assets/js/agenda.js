@@ -20,6 +20,8 @@
   const ss = k => { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } };
   const origen = modo === 'proxima' ? 'QR clínica' : (ss('gclid') || /google\/(cpc|ppc|paid)/.test(ss('utm')) ? 'Google Ads' : 'Sitio web');
 
+  const APPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.2z"/></svg>';
+  const ANDROID = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5l1.7-3a.4.4 0 0 0-.7-.4l-1.8 3A10.5 10.5 0 0 0 12 8a10.5 10.5 0 0 0-4.8 1.1l-1.8-3a.4.4 0 1 0-.7.4l1.7 3A9.9 9.9 0 0 0 1.5 17h21a9.9 9.9 0 0 0-4.9-7.5zM7 14.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>';
   const DIAS = [['1', 'Lun'], ['2', 'Mar'], ['3', 'Mié'], ['4', 'Jue'], ['5', 'Vie'], ['6', 'Sáb'], ['0', 'Dom']];
   const PER = [['m', 'Mañana', '8 a 12'], ['d', 'Mediodía', '12 a 3'], ['t', 'Tarde', '3 a 7']];
   const MOTIVOS = JSON.parse(root.dataset.motivos || '[]');
@@ -38,6 +40,14 @@
   const largo = f => new Date(f + 'T12:00:00Z').toLocaleDateString('es-MX', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
   const corto = f => new Date(f + 'T12:00:00Z').toLocaleDateString('es-MX', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' });
   const h12 = h => { const [a, b] = h.split(':').map(Number); return `${a % 12 || 12}:${String(b).padStart(2, '0')} ${a < 12 ? 'a. m.' : 'p. m.'}`; };
+  function aUTC(fecha, hora) {
+    const [y, m, d] = fecha.split('-').map(Number), [H, M] = hora.split(':').map(Number);
+    let t = Date.UTC(y, m - 1, d, H, M) + 7 * 3600e3;
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(t)).map(x => [x.type, x.value]));
+    t -= ((+p.hour % 24) * 60 + +p.minute - (H * 60 + M)) * 60000; return new Date(t).toISOString();
+  }
+  const esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const motivoVer = () => motivoFinal().replace(/ \(paciente\)/, '');
   const motivoFinal = () => modo === 'proxima' ? (st.prox?.id === 'tratamiento' ? `Continuación: ${st.trat || 'tratamiento'} (paciente)` : st.prox?.motivo) : st.motivo;
   const gt = (...a) => { try { window.gtag && window.gtag(...a); } catch (e) {} };
   const pasos = modo === 'proxima' ? ['Tu cita', 'Cuándo', 'Horario', 'Tus datos'] : ['Motivo', 'Cuándo', 'Horario', 'Tus datos'];
@@ -93,7 +103,7 @@
       if (st.lista.length && st.sigue) h += `<button type="button" class="ag-mas" data-mas${st.cargando ? ' disabled' : ''}>${st.cargando ? 'Buscando…' : 'Ver más fechas'}</button>`;
       h += `<div class="ag-nav"><button type="button" class="ag-link" data-ir="1">‹ Cambiar días u horario</button><span></span></div>`;
     }
-    if (P === 3) h += `<div class="ag-resumen"><div><small>Tu cita</small><b>${esc(largo(st.sel.fecha))} · ${h12(st.sel.hora)}</b><span>${esc(motivoFinal())}</span></div><button type="button" class="ag-link" data-ir="2">Cambiar</button></div>
+    if (P === 3) h += `<div class="ag-resumen"><div><small>Tu cita</small><b>${esc(largo(st.sel.fecha))} · ${h12(st.sel.hora)}</b><span>${esc(motivoVer())}</span></div><button type="button" class="ag-link" data-ir="2">Cambiar</button></div>
       <form class="ag-form" data-clarity-mask="True" novalidate>
         <label>Nombre completo<input name="nombre" required autocomplete="name" placeholder="Nombre y apellidos"></label>
         <label>WhatsApp<input name="telefono" type="tel" inputmode="tel" required autocomplete="tel" placeholder="656 000 0000"></label>
@@ -111,19 +121,24 @@
   function finHTML(r, datos) {
     const conf = !!r.inicio, fecha = `${largo(st.sel.fecha)} a las ${h12(st.sel.hora)}`;
     const wa = `https://wa.me/${WA}?text=` + encodeURIComponent(conf ? `Hola, soy ${datos.nombre}. Agendé mi cita en línea para el ${fecha} (${motivoFinal()}).` : `Hola, soy ${datos.nombre}. Envié una solicitud de cita para el ${fecha} (${motivoFinal()}). ¿Me la confirman?`);
-    let cal = '';
-    if (conf) {
-      const z = s => s.replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-      const titulo = `Cita dental: ${motivoFinal().replace(/ \(paciente\)/, '')} — Clínica Dental Dr. Santos`;
-      const g = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(titulo)}&dates=${z(r.inicio)}/${z(r.fin)}&location=${encodeURIComponent(DIRECCION)}&details=${encodeURIComponent('Para cambiar o cancelar: WhatsApp 614 780 4673')}`;
-      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Clinica Dental Dr Santos//Agenda//ES', 'BEGIN:VEVENT', `UID:${z(r.inicio)}-${Math.random().toString(36).slice(2)}@clinicadentaldrsantos.com`, `DTSTAMP:${z(new Date().toISOString())}`,
-        `DTSTART:${z(r.inicio)}`, `DTEND:${z(r.fin)}`, `SUMMARY:${titulo}`, `LOCATION:${DIRECCION.replace(/,/g, '\\,')}`, 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Recordatorio de cita dental', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-      cal = `<div class="ag-btns"><a class="btn btn-dark" href="${g}" target="_blank" rel="noopener">Agregar a Google Calendar</a><a class="btn ag-btn-claro" download="cita-dr-santos.ics" href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}">Agregar al calendario del iPhone</a></div>`;
-    }
+    const z = s => s.replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const ini = r.inicio || aUTC(st.sel.fecha, st.sel.hora), fin = r.fin || new Date(new Date(ini).getTime() + 3600e3).toISOString();
+    const titulo = `Cita dental${conf ? '' : ' (por confirmar)'}: ${motivoFinal().replace(/ \(paciente\)/, '')} — Clínica Dental Dr. Santos`;
+    const nota = conf ? 'Para cambiar o cancelar: WhatsApp 614 780 4673' : 'Te confirmamos el horario por WhatsApp (614 780 4673).';
+    const g = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(titulo)}&dates=${z(ini)}/${z(fin)}&location=${encodeURIComponent(DIRECCION)}&details=${encodeURIComponent(nota)}`;
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Clinica Dental Dr Santos//Agenda//ES', 'METHOD:PUBLISH', 'BEGIN:VEVENT', `UID:${z(ini)}-${Math.random().toString(36).slice(2)}@clinicadentaldrsantos.com`, `DTSTAMP:${z(new Date().toISOString())}`,
+      `DTSTART:${z(ini)}`, `DTEND:${z(fin)}`, `SUMMARY:${titulo}`, `DESCRIPTION:${nota.replace(/,/g, '\\,')}`, `LOCATION:${DIRECCION.replace(/,/g, '\\,')}`,
+      'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Mañana tienes tu cita dental', 'END:VALARM',
+      'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Tu cita dental es en 2 horas', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    st.ics = ics;
+    const cal = `<div class="ag-recordar"><b>Pon un recordatorio en tu celular</b>
+      <div class="ag-btns"><button type="button" class="btn btn-dark ag-ics">${APPLE}iPhone (Apple)</button><a class="btn ag-btn-claro" href="${g}" target="_blank" rel="noopener">${ANDROID}Android (Google)</a></div>
+      <small>Te avisa un día antes y 2 horas antes.</small></div>`;
     return `<div class="ag-listo"><div class="ag-ok">${conf ? '✓' : '✉'}</div>
       <h2>${conf ? '¡Tu cita quedó agendada!' : '¡Recibimos tu solicitud!'}</h2>
-      <p class="ag-fecha">${esc(fecha[0].toUpperCase() + fecha.slice(1))}</p><p class="ag-muted">${esc(motivoFinal())}</p>
+      <p class="ag-fecha">${esc(fecha[0].toUpperCase() + fecha.slice(1))}</p><p class="ag-muted">${esc(motivoVer())}</p>
       <p>${conf ? (r.invitado ? 'Te enviamos la invitación a tu correo.' : 'Guárdala en tu calendario para no olvidarla.') : 'Te confirmamos tu horario por WhatsApp a la brevedad.'}</p>
+      <p class="ag-aviso-envio" hidden></p>
       ${cal}
       <div class="ag-donde"><b>Dónde</b><span>${DIRECCION}</span><a href="${MAPS}" target="_blank" rel="noopener">Cómo llegar →</a></div>
       <div class="ag-btns"><a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">${conf ? 'Avisar por WhatsApp' : 'Escribir por WhatsApp'}</a></div>
@@ -143,11 +158,11 @@
     if ((f.nombre || '').trim().length < 3) return (err.textContent = 'Escribe tu nombre completo.');
     if (tel.length !== 10) return (err.textContent = 'Escribe un WhatsApp de 10 dígitos.');
     if (f.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.correo)) return (err.textContent = 'Revisa tu correo.');
-    err.textContent = ''; btn.disabled = true; btn.textContent = 'Agendando…';
+    err.textContent = ''; btn.disabled = true; btn.innerHTML = '<span class="ag-spin"></span>Agendando…';
     const datos = { nombre: f.nombre.trim(), telefono: tel, correo: (f.correo || '').trim(), notas: (f.notas || '').trim(), web: f.web, motivo: motivoFinal(), fecha: st.sel.fecha, hora: st.sel.hora, origen };
     let r = null;
     if (API && !st.local) {
-      try { r = await (await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos), redirect: 'follow' })).json(); } catch (e) { r = null; }
+      try { const c = new AbortController(), tm = setTimeout(() => c.abort(), 25000); r = await (await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos), redirect: 'follow', signal: c.signal })).json(); clearTimeout(tm); } catch (e) { r = null; }
       if (r && !r.ok && r.error === 'ocupado') { btn.disabled = false; btn.textContent = 'Confirmar cita'; st.lista = []; err.innerHTML = 'Ese horario se acaba de ocupar. <button type="button" class="ag-link" data-ir="2">Elegir otro</button>'; buscar(); return; }
       if (r && !r.ok && r.error === 'limite') { btn.disabled = false; btn.textContent = 'Confirmar cita'; return (err.textContent = 'Ya recibimos varias citas con este número. Escríbenos por WhatsApp para ayudarte.'); }
       if (r && !r.ok) r = null;
@@ -155,8 +170,12 @@
     if (!r) { // respaldo: solicitud por correo, se confirma por WhatsApp
       const campos = { _subject: `Solicitud de cita (${origen}) — ${datos.nombre}`, _honey: datos.web, _template: 'table', nombre: datos.nombre, telefono: datos.telefono, correo: datos.correo,
         motivo: datos.motivo, fecha: largo(datos.fecha), hora: h12(datos.hora), comentarios: datos.notas, origen };
-      let enviado = false;
-      try { const j = await (await fetch(FORM, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(campos) })).json(); enviado = String(j.success) === 'true'; } catch (e) {}
+      // FormSubmit a veces tarda más de un minuto: la petición sigue sola (keepalive) y el paciente ve su confirmación en máx. 5 s
+      const envio = fetch(FORM, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(campos) })
+        .then(x => x.json()).then(j => String(j.success) === 'true' ? 'ok' : 'falla').catch(() => 'falla');
+      const pronto = await Promise.race([envio, new Promise(res => setTimeout(() => res('espera'), 4000))]);
+      if (pronto === 'espera') envio.then(v => { if (v !== 'ok') { const a = root.querySelector('.ag-aviso-envio'); if (a) { a.hidden = false; a.innerHTML = `No pudimos confirmar el envío de tu solicitud. Para asegurar tu cita, <a href="https://wa.me/${WA}?text=${encodeURIComponent(`Hola, soy ${datos.nombre}. Quiero agendar el ${largo(datos.fecha)} a las ${h12(datos.hora)} (${datos.motivo}).`)}" target="_blank" rel="noopener">escríbenos por WhatsApp</a>.`; } } });
+      const enviado = pronto !== 'falla';
       if (!enviado) { // último recurso: el envío normal de FormSubmit (como el formulario anterior)
         if (modo === 'nueva' && root.dataset.conv) gt('event', 'conversion', { send_to: root.dataset.conv, value: 1.0, currency: 'MXN' });
         const fm = Object.assign(document.createElement('form'), { method: 'POST', action: FORM.replace('/ajax/', '/') });
@@ -186,6 +205,14 @@
     pintar();
   });
   root.addEventListener('submit', e => { e.preventDefault(); enviar(e.target); });
+  root.addEventListener('click', e => {
+    if (!e.target.closest('.ag-ics') || !st.ics) return;
+    const url = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(st.ics);
+    if (esIOS) { location.href = url; return; }
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([st.ics], { type: 'text/calendar' })), download: 'cita-dr-santos.ics' });
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    gt('event', 'agenda_recordatorio', { tipo: 'apple' });
+  });
   if (modo === 'proxima' && qs.get('cita')) { const p = PROXIMAS.find(x => x.id === qs.get('cita')); if (p) { st.prox = p; st.en = p.en; } }
   pintar();
 })();

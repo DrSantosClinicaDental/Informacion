@@ -49,3 +49,9 @@
 .ag .ag-btn-claro{background:var(--white);border:2px solid var(--teal);color:var(--teal)}
 .ag-donde{display:flex;flex-direction:column;gap:2px;background:var(--cream);border-radius:14px;padding:14px;margin:16px auto;max-width:460px;font-size:.92rem}
 @media (max-width:560px){.ag{padding:20px 16px 22px;border-radius:14px}.ag-horas{grid-template-columns:repeat(3,1fr)}.ag-confirmar{justify-self:stretch}.ag-pasos{font-size:.72rem}}
+
+.ag-recordar{background:var(--sky);border-radius:14px;padding:16px;margin:18px auto;max-width:520px}
+.ag-recordar>b{display:block;color:var(--teal)}.ag-recordar small{color:var(--mut)}
+.ag-recordar .ag-btns{margin:12px 0 8px}.ag-recordar .btn{min-width:190px}.ag-recordar .btn svg{width:20px;height:20px}
+.ag-aviso-envio{background:#fdecea;color:var(--coral-t);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.ag-spin{display:inline-block;width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:ag-g .8s linear infinite;margin-right:8px;vertical-align:-3px}
