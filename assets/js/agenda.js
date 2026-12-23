@@ -130,13 +130,10 @@
       'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Mañana tienes tu cita dental', 'END:VALARM',
       'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Tu cita dental es en 2 horas', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     st.ics = ics;
-    // El archivo .ics servido desde internet lo abren el Calendario del iPhone y el de Samsung / Android sin apps extra.
-    const icsURL = API ? API + '?' + new URLSearchParams({ ics: 1, ini, fin, motivo: motivoVer(), conf: conf ? 1 : 0 }) : '';
-    const boton = (ico, txt, tipo) => icsURL ? `<a class="btn ${tipo === 'apple' ? 'btn-dark' : 'ag-btn-claro'}" href="${tipo === 'apple' ? icsURL.replace('ics=1', 'ics=ios') : icsURL}" data-rec="${tipo}">${ico}${txt}</a>`
-      : `<button type="button" class="btn ${tipo === 'apple' ? 'btn-dark' : 'ag-btn-claro'} ag-ics" data-rec="${tipo}">${ico}${txt}</button>`;
-    const cal = `<div class="ag-recordar"><b>Pon un recordatorio en tu celular</b>
-      <div class="ag-btns">${boton(APPLE, 'iPhone', 'apple')}${boton(ANDROID, 'Android / Samsung', 'android')}</div>
-      <small>Te avisa un día antes y 2 horas antes. ¿Usas Google Calendar? <a href="${g}" target="_blank" rel="noopener" data-rec="google">Agrégalo ahí</a>.</small>      ${icsURL ? '' : '<p class="ag-tip" hidden>En iPhone: toca <b>Descargar</b> y luego abre el archivo desde las descargas de Safari (flecha azul) para agregarlo a tu Calendario.</p>'}</div>`;
+    // La dirección de la página guarda la cita (sin nombre ni teléfono): si el paciente la abre en Safari o Chrome,
+    // aparece directo el botón para guardarla en su calendario.
+    try { history.replaceState(null, '', location.pathname + '?' + new URLSearchParams({ recordar: 1, ini, fin, m: motivoVer(), c: conf ? 1 : 0 })); } catch (e) {}
+    const cal = calHTML(ini, fin, motivoVer(), conf, g);
     return `<div class="ag-listo"><div class="ag-ok">${conf ? '✓' : '✉'}</div>
       <h2>${conf ? '¡Tu cita quedó agendada!' : '¡Recibimos tu solicitud!'}</h2>
       <p class="ag-fecha">${esc(fecha[0].toUpperCase() + fecha.slice(1))}</p><p class="ag-muted">${esc(motivoVer())}</p>
@@ -146,6 +143,42 @@
       <div class="ag-donde"><b>Dónde</b><span>${DIRECCION}</span><a href="${MAPS}" target="_blank" rel="noopener">Cómo llegar →</a></div>
       <div class="ag-btns"><a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">${conf ? 'Avisar por WhatsApp' : 'Escribir por WhatsApp'}</a></div>
       <p class="ag-muted small">¿Necesitas cambiarla? Escríbenos por WhatsApp al 614 780 4673.</p></div>`;
+  }
+
+  // Navegadores dentro de apps (Messenger, Facebook, Instagram, TikTok…): ahí el teléfono no deja guardar en el calendario
+  const enApp = /FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|TikTok|musical_ly|BytedanceWebview|Snapchat|LinkedInApp|Line\//i.test(navigator.userAgent);
+  const esAndroid = /Android/i.test(navigator.userAgent);
+  function calHTML(ini, fin, motivo, conf, g) {
+    // El archivo .ics servido desde internet lo abren el Calendario del iPhone y el de Samsung / Android sin apps extra.
+    const icsURL = API ? API + '?' + new URLSearchParams({ ics: 1, ini, fin, motivo, conf: conf ? 1 : 0 }) : '';
+    if (enApp && icsURL) { // primero hay que salir a Safari / Chrome, con esta misma página
+      const aqui = location.href.replace(/^https:\/\//, '');
+      const salir = esAndroid ? `intent://${aqui}#Intent;scheme=https;package=com.android.chrome;end` : `x-safari-https://${aqui}`;
+      return `<div class="ag-recordar"><b>Pon un recordatorio en tu celular</b>
+        <p class="ag-tip">Estás dentro de otra app (Messenger, Facebook o Instagram) y ahí tu celular no deja guardar citas en el calendario. Ábrela en ${esAndroid ? 'Chrome' : 'Safari'}:</p>
+        <div class="ag-btns"><a class="btn btn-dark" href="${salir}" data-rec="salir-app">Abrir en ${esAndroid ? 'Chrome' : 'Safari'}</a></div>
+        <small>Si el botón no hace nada: toca los tres puntos (⋯) ${esAndroid ? 'o (⋮) ' : ''}de arriba y elige <b>Abrir en ${esAndroid ? 'Chrome / navegador' : 'Safari'}</b>. Se abrirá esta página con el botón para guardar tu cita.</small></div>`;
+    }
+    const boton = (ico, txt, tipo) => icsURL ? `<a class="btn ${tipo === 'apple' ? 'btn-dark' : 'ag-btn-claro'}" href="${tipo === 'apple' ? icsURL.replace('ics=1', 'ics=ios') : icsURL}" data-rec="${tipo}">${ico}${txt}</a>`
+      : `<button type="button" class="btn ${tipo === 'apple' ? 'btn-dark' : 'ag-btn-claro'} ag-ics" data-rec="${tipo}">${ico}${txt}</button>`;
+    return `<div class="ag-recordar"><b>Pon un recordatorio en tu celular</b>
+      <div class="ag-btns">${boton(APPLE, 'iPhone', 'apple')}${boton(ANDROID, 'Android / Samsung', 'android')}</div>
+      <small>Te avisa un día antes y 2 horas antes. ¿Usas Google Calendar? <a href="${g}" target="_blank" rel="noopener" data-rec="google">Agrégalo ahí</a>.</small>      ${icsURL ? '' : '<p class="ag-tip" hidden>En iPhone: toca <b>Descargar</b> y luego abre el archivo desde las descargas de Safari (flecha azul) para agregarlo a tu Calendario.</p>'}</div>`;
+  }
+  // Página abierta desde el enlace "recordar" (por ejemplo, tras pasar de Messenger a Safari)
+  function recordarHTML() {
+    const ini = qs.get('ini'), fin = qs.get('fin'), m = (qs.get('m') || 'Cita dental').slice(0, 60), conf = qs.get('c') === '1';
+    const d = new Date(ini), d2 = new Date(fin);
+    if (isNaN(d) || isNaN(d2) || d2 <= d || d2 - d > 6 * 3600e3) return '';
+    const z = s => s.replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const titulo = `Cita dental${conf ? '' : ' (por confirmar)'}: ${m} — Clínica Dental Dr. Santos`;
+    const g = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(titulo)}&dates=${z(d.toISOString())}/${z(d2.toISOString())}&location=${encodeURIComponent(DIRECCION)}`;
+    const cuando = d.toLocaleString('es-MX', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
+    return `<div class="ag-listo"><div class="ag-ok">✓</div><h2>Guarda tu cita en tu calendario</h2>
+      <p class="ag-fecha">${esc(cuando[0].toUpperCase() + cuando.slice(1))}</p><p class="ag-muted">${esc(m)}</p>
+      ${calHTML(d.toISOString(), d2.toISOString(), m, conf, g)}
+      <div class="ag-donde"><b>Dónde</b><span>${DIRECCION}</span><a href="${MAPS}" target="_blank" rel="noopener">Cómo llegar →</a></div>
+      <p class="ag-muted small">¿Necesitas cambiarla? Escríbenos por WhatsApp al 614 780 4673. · <a href="${location.pathname}">Agendar otra cita</a></p></div>`;
   }
 
   async function buscar(mas) {
@@ -208,5 +241,6 @@
     if (esIOS) { const t = root.querySelector('.ag-tip'); if (t) t.hidden = false; }
   });
   if (modo === 'proxima' && qs.get('cita')) { const p = PROXIMAS.find(x => x.id === qs.get('cita')); if (p) { st.prox = p; st.en = p.en; } }
+  if (qs.get('recordar')) { const h = recordarHTML(); if (h) { st.fin = h; st.paso = 4; } }
   pintar();
 })();
