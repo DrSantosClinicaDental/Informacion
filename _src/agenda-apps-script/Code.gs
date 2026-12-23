@@ -144,58 +144,95 @@ function doPost(e) {
       MailApp.sendEmail({ to: CONFIG.CORREO_AVISO || Session.getEffectiveUser().getEmail(), subject: `Nueva cita: ${motivo} — ${Utilities.formatDate(ini, tz(), "dd/MM/yyyy HH:mm")} — ${nombre}`,
         body: `${desc}\n\nOrigen: ${origen}\nYa está en su Google Calendar.` });
     } catch (x) {}
-    try { avisarDiscord({ nombre, tel, motivo, notas, origen, fecha: b.fecha, hora: slot.h }); } catch (x) {}
+    try { avisar({ nombre, tel, motivo, notas, origen, fecha: b.fecha, hora: slot.h }); } catch (x) {}
     return json({ ok: true, inicio: ini.toISOString(), fin: fin.toISOString(), invitado: !!opts.guests });
   } finally { lock.releaseLock(); }
 }
 
-// ---------- aviso inmediato en Discord (canal privado del consultorio) ----------
-// La dirección del webhook NO va en este archivo: se guarda en Configuración del proyecto →
-// Propiedades de la secuencia de comandos, con el nombre DISCORD_WEBHOOK.
+// ---------- aviso inmediato al doctor: Telegram y/o Discord ----------
+// Nada secreto va en este archivo. En Configuración del proyecto → Propiedades de script:
+//   TELEGRAM_TOKEN  = token del bot (lo da @BotFather)       TELEGRAM_CHAT = lo llena configurarTelegram()
+//   DISCORD_WEBHOOK = URL del webhook del canal (opcional)
+// Si un canal no acepta el aviso (p. ej. Discord bloquea a Google con el error 1015), el aviso queda
+// pendiente (AVISO_PEND_…) y el activador de cada minuto (procesarColaDiscord) lo reintenta.
 const DIAS_ES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const MESES_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-function avisarDiscord(c) {
-  const url = PropertiesService.getScriptProperties().getProperty('DISCORD_WEBHOOK') || '';
-  if (!/^https:\/\/(?:\w+\.)?discord(?:app)?\.com\/api\/webhooks\//.test(url)) return false;
+function avisar(c) {
+  const pr = PropertiesService.getScriptProperties().getProperties();
   const d = diaLocal(c.fecha), [H, M] = c.hora.split(':').map(Number);
   const cuando = `${DIAS_ES[d.getDay()]} ${d.getDate()} de ${MESES_ES[d.getMonth()]}, ${H % 12 || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'a. m.' : 'p. m.'}`;
-  const md = s => String(s || '').replace(/[\\*_~`|>\[\]()#]/g, '\\$&').replace(/@/g, '@\u200b');
   const telVer = `${c.tel.slice(0, 3)} ${c.tel.slice(3, 6)} ${c.tel.slice(6)}`;
   const saludo = `Hola ${String(c.nombre).split(' ')[0]}, le saluda la ${CONFIG.NOMBRE}. Le confirmamos su cita el ${cuando.replace(',', ' a las')}\n\n` + // la hora ya termina en "a. m." o "p. m."
     `${CONFIG.MENSAJE_LLEGADA}\n\n¡Le esperamos!`;
-  const enlace = `👉 [Confirmar por WhatsApp](https://wa.me/52${c.tel}?text=${encodeURIComponent(saludo)})`;
-  const datos = [`🦷 **Nueva cita — ${cuando}**`, `**Paciente:** ${md(c.nombre)} · ${telVer}`, `**Motivo:** ${md(String(c.motivo).replace(/ \(paciente\)/, ''))}`,
-    c.notas ? `**Comentarios:** ${md(c.notas)}` : '', `**Origen:** ${md(c.origen)}`].filter(Boolean).join('\n');
-  // Discord acepta máx. 2000 caracteres: los datos se recortan, el enlace de WhatsApp nunca
-  const texto = datos.slice(0, Math.max(300, 1880 - enlace.length)) + '\n' + enlace;
-  if (enviarDiscord_(url, texto)) return true;
-  // Discord a veces bloquea por unos minutos los servidores de Google (error 429 / 1015).
-  // El aviso se guarda y se reintenta cada minuto (función procesarColaDiscord, con su activador).
-  PropertiesService.getScriptProperties().setProperty('DISCORD_PEND_' + Date.now(), JSON.stringify({ t: texto, n: 0 }));
-  return false;
-}
-function enviarDiscord_(url, texto) {
-  const r = UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-    payload: JSON.stringify({ username: 'Agenda en línea', content: texto, flags: 4, allowed_mentions: { parse: [] } }) });
-  if (r.getResponseCode() < 300) return true;
-  console.error('Discord respondió ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 300));
-  return false;
-}
-// La ejecuta un activador cada minuto: manda los avisos pendientes. Si no hay, termina al instante.
-function procesarColaDiscord() {
-  const p = PropertiesService.getScriptProperties(), todo = p.getProperties(), url = todo.DISCORD_WEBHOOK || '';
-  const pend = Object.keys(todo).filter(k => k.indexOf('DISCORD_PEND_') === 0).sort();
-  for (const k of pend) {
-    const it = JSON.parse(todo[k]), hora = Utilities.formatDate(new Date(+k.slice(13)), tz(), 'HH:mm');
-    if (enviarDiscord_(url, `⏱️ *Aviso con retraso (la cita se agendó a las ${hora})*\n` + it.t)) { p.deleteProperty(k); continue; }
-    if (++it.n >= 240) { p.deleteProperty(k); console.error('Aviso descartado tras 4 horas de intentos: ' + it.t.slice(0, 120)); }
-    else p.setProperty(k, JSON.stringify(it));
-    break; // si Discord sigue bloqueando, se intenta de nuevo en el siguiente minuto
+  const wa = `https://wa.me/52${c.tel}?text=${encodeURIComponent(saludo)}`, motivo = String(c.motivo).replace(/ \(paciente\)/, '');
+  const salidas = [];
+  if (pr.TELEGRAM_TOKEN && pr.TELEGRAM_CHAT) {
+    const h = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const texto = [`🦷 <b>Nueva cita — ${cuando}</b>`, `<b>Paciente:</b> ${h(c.nombre)} · ${telVer}`, `<b>Motivo:</b> ${h(motivo)}`,
+      c.notas ? `<b>Comentarios:</b> ${h(c.notas)}` : '', `<b>Origen:</b> ${h(c.origen)}`].filter(Boolean).join('\n');
+    salidas.push({ canal: 'telegram', p: { text: texto.slice(0, 3500), parse_mode: 'HTML', link_preview_options: { is_disabled: true },
+      reply_markup: { inline_keyboard: [[{ text: '✅ Confirmar por WhatsApp', url: wa }]] } } });
   }
+  if (/^https:\/\/(?:\w+\.)?discord(?:app)?\.com\/api\/webhooks\//.test(pr.DISCORD_WEBHOOK || '')) {
+    const md = s => String(s || '').replace(/[\\*_~`|>\[\]()#]/g, '\\$&').replace(/@/g, '@\u200b');
+    const enlace = `👉 [Confirmar por WhatsApp](${wa})`;
+    const datos = [`🦷 **Nueva cita — ${cuando}**`, `**Paciente:** ${md(c.nombre)} · ${telVer}`, `**Motivo:** ${md(motivo)}`,
+      c.notas ? `**Comentarios:** ${md(c.notas)}` : '', `**Origen:** ${md(c.origen)}`].filter(Boolean).join('\n');
+    // Discord acepta máx. 2000 caracteres: los datos se recortan, el enlace de WhatsApp nunca
+    salidas.push({ canal: 'discord', p: { content: datos.slice(0, Math.max(300, 1880 - enlace.length)) + '\n' + enlace } });
+  }
+  let alguno = false;
+  salidas.forEach(o => {
+    if (enviar_(o.canal, o.p)) alguno = true;
+    else PropertiesService.getScriptProperties().setProperty(`AVISO_PEND_${Date.now()}_${o.canal}`, JSON.stringify({ ...o, n: 0 }));
+  });
+  return alguno;
+}
+function enviar_(canal, p) {
+  const pr = PropertiesService.getScriptProperties();
+  const [url, cuerpo] = canal === 'telegram'
+    ? [`https://api.telegram.org/bot${pr.getProperty('TELEGRAM_TOKEN')}/sendMessage`, { chat_id: pr.getProperty('TELEGRAM_CHAT'), ...p }]
+    : [pr.getProperty('DISCORD_WEBHOOK'), { username: 'Agenda en línea', flags: 4, allowed_mentions: { parse: [] }, ...p }];
+  if (!url) return false;
+  const r = UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', muteHttpExceptions: true, payload: JSON.stringify(cuerpo) });
+  if (r.getResponseCode() < 300) return true;
+  console.error(`${canal} respondió ${r.getResponseCode()}: ${r.getContentText().slice(0, 300)}`);
+  return false;
+}
+// La ejecuta un activador cada minuto: manda los avisos pendientes (Telegram y Discord). Si no hay, termina al instante.
+function procesarColaDiscord() {
+  const p = PropertiesService.getScriptProperties(), todo = p.getProperties(), fallaron = {};
+  Object.keys(todo).filter(k => /^(AVISO|DISCORD)_PEND_/.test(k)).sort().forEach(k => {
+    let it = JSON.parse(todo[k]);
+    if (!it.canal) it = { canal: 'discord', p: { content: it.t }, n: it.n }; // avisos guardados por la versión anterior
+    if (fallaron[it.canal]) return; // ese canal sigue bloqueado: siguiente minuto
+    const hora = Utilities.formatDate(new Date(+k.split('_')[2]), tz(), 'HH:mm'), aviso = `⏱️ Aviso con retraso (la cita se agendó a las ${hora})\n`;
+    const pp = it.canal === 'telegram' ? { ...it.p, text: aviso + it.p.text } : { ...it.p, content: aviso + it.p.content };
+    if (enviar_(it.canal, pp)) { p.deleteProperty(k); return; }
+    fallaron[it.canal] = true;
+    if (++it.n >= 240) { p.deleteProperty(k); console.error('Aviso descartado tras 4 horas de intentos (' + it.canal + ')'); }
+    else p.setProperty(k, JSON.stringify(it));
+  });
 }
 
-// Si un aviso no llegó: ejecute esta función desde el editor. Vuelve a mandar a Discord
-// las citas en línea creadas en los últimos 30 minutos.
+// PASO ÚNICO para Telegram: después de pegar TELEGRAM_TOKEN y de tocar "Iniciar" en el chat del bot,
+// ejecute esta función desde el editor. Guarda su chat y le manda un mensaje de prueba.
+function configurarTelegram() {
+  const pr = PropertiesService.getScriptProperties(), token = pr.getProperty('TELEGRAM_TOKEN');
+  if (!token) return Logger.log('Falta la propiedad TELEGRAM_TOKEN.');
+  const r = UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/getUpdates`, { muteHttpExceptions: true });
+  const j = JSON.parse(r.getContentText() || '{}');
+  if (!j.ok) return Logger.log('Telegram no aceptó el token (' + r.getResponseCode() + '). Revise que esté completo.');
+  const msgs = (j.result || []).map(u => u.message).filter(m => m && m.chat && m.chat.type === 'private');
+  if (!msgs.length) return Logger.log('Aún no hay mensajes: abra el chat de su bot en Telegram, toque "Iniciar" y vuelva a ejecutar esta función.');
+  const m = msgs[msgs.length - 1];
+  pr.setProperty('TELEGRAM_CHAT', String(m.chat.id));
+  Logger.log('Chat guardado: ' + (m.chat.first_name || '') + ' ' + (m.chat.last_name || ''));
+  Logger.log(enviar_('telegram', { text: '✅ Listo. Aquí le llegarán los avisos de cada cita nueva de la página.' }) ? 'Mensaje de prueba enviado ✓' : 'No se pudo enviar el mensaje de prueba.');
+}
+
+// Si un aviso no llegó: ejecute esta función desde el editor. Vuelve a mandar los avisos
+// de las citas en línea creadas en los últimos 30 minutos.
 function reenviarAvisosRecientes() {
   const desde = Date.now() - 30 * 60000, ahora = new Date();
   const evs = calendario().getEvents(new Date(ahora.getTime() - 86400000), new Date(ahora.getTime() + CONFIG.DIAS_MAX * 86400000))
@@ -203,18 +240,18 @@ function reenviarAvisosRecientes() {
   evs.forEach(ev => {
     const d = ev.getDescription(), campo = k => ((d.match(new RegExp('^' + k + ': (.*)$', 'm')) || [])[1] || '').trim();
     const ini = ev.getStartTime();
-    const ok = avisarDiscord({ nombre: campo('Paciente'), tel: ev.getTag('telefono') || campo('WhatsApp'), motivo: campo('Motivo'), notas: campo('Comentarios'),
+    const ok = avisar({ nombre: campo('Paciente'), tel: ev.getTag('telefono') || campo('WhatsApp'), motivo: campo('Motivo'), notas: campo('Comentarios'),
       origen: ev.getTag('origen') + ' (reenviado)', fecha: fechaDe(ini), hora: Utilities.formatDate(ini, tz(), 'HH:mm') });
-    Logger.log(ev.getTitle() + ' → ' + (ok ? 'aviso reenviado ✓' : 'Discord no lo aceptó ahora; quedó pendiente y se reintenta cada minuto'));
+    Logger.log(ev.getTitle() + ' → ' + (ok ? 'aviso reenviado ✓' : 'no se aceptó ahora; quedó pendiente y se reintenta cada minuto'));
   });
   if (!evs.length) Logger.log('No hay citas en línea creadas en los últimos 30 minutos.');
 }
 
-// Ejecute esta función desde el editor para mandar un aviso de prueba a Discord.
+// Ejecute esta función desde el editor para mandar un aviso de prueba (Telegram y/o Discord).
 function probarAviso() {
   const m = new Date(Date.now() + 86400000);
-  Logger.log(avisarDiscord({ nombre: 'Paciente de Prueba', tel: '6141234567', motivo: 'Limpieza dental', notas: 'Esto es solo una prueba', origen: 'Prueba', fecha: fechaDe(m), hora: '11:00' })
-    ? 'Aviso enviado ✓ (revise Discord)' : 'No se envió: revise la propiedad DISCORD_WEBHOOK');
+  Logger.log(avisar({ nombre: 'Paciente de Prueba', tel: '6141234567', motivo: 'Limpieza dental', notas: 'Esto es solo una prueba', origen: 'Prueba', fecha: fechaDe(m), hora: '11:00' })
+    ? 'Aviso enviado ✓' : 'No se envió: revise TELEGRAM_TOKEN / TELEGRAM_CHAT / DISCORD_WEBHOOK');
 }
 
 // Ejecute esta función una vez desde el editor para dar permisos y comprobar que todo funciona.
