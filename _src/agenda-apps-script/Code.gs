@@ -20,7 +20,8 @@ const CONFIG = {
   DIAS_MAX: 240,                         // hasta cuántos días adelante se puede agendar
   OFRECER_POR_PERIODO: 1,                // horarios que se ofrecen por periodo y día (máximo 3 por día)
   CERRADO: [['2026-12-24', '2027-01-02']], // fechas sin citas (inclusive), formato AAAA-MM-DD
-  CORREO_AVISO: '',                      // a quién avisar de cada cita nueva; vacío = la cuenta de Google donde se instaló
+  AVISO_CORREO: false,                   // true = además del aviso en Discord, mandar un correo por cada cita
+  CORREO_AVISO: '',                      // a quién mandar ese correo; vacío = la cuenta de Google donde se instaló
   INVITAR_PACIENTE: true,                // si el paciente deja correo, Google Calendar le manda la invitación
   NOMBRE: 'Clínica Dental Dr. Santos',
   DIRECCION: 'Av. Plutarco Elías Calles 315 Sur, Col. El Colegio, 32340 Cd. Juárez, Chih.',
@@ -133,12 +134,42 @@ function doPost(e) {
     ev.setTag('origen', origen); ev.setTag('telefono', tel);
     try { ev.setColor(origen.indexOf('QR') >= 0 ? CalendarApp.EventColor.CYAN : CalendarApp.EventColor.GREEN); } catch (x) {}
     cache.put(kTel, String(+(cache.get(kTel) || 0) + 1), 21600); cache.put(kMin, String(+(cache.get(kMin) || 0) + 1), 120);
-    try {
+    if (CONFIG.AVISO_CORREO) try {
       MailApp.sendEmail({ to: CONFIG.CORREO_AVISO || Session.getEffectiveUser().getEmail(), subject: `Nueva cita: ${motivo} — ${Utilities.formatDate(ini, tz(), "dd/MM/yyyy HH:mm")} — ${nombre}`,
         body: `${desc}\n\nOrigen: ${origen}\nYa está en su Google Calendar.` });
     } catch (x) {}
+    try { avisarDiscord({ nombre, tel, motivo, notas, origen, fecha: b.fecha, hora: slot.h }); } catch (x) {}
     return json({ ok: true, inicio: ini.toISOString(), fin: fin.toISOString(), invitado: !!opts.guests });
   } finally { lock.releaseLock(); }
+}
+
+// ---------- aviso inmediato en Discord (canal privado del consultorio) ----------
+// La dirección del webhook NO va en este archivo: se guarda en Configuración del proyecto →
+// Propiedades de la secuencia de comandos, con el nombre DISCORD_WEBHOOK.
+const DIAS_ES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MESES_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function avisarDiscord(c) {
+  const url = PropertiesService.getScriptProperties().getProperty('DISCORD_WEBHOOK') || '';
+  if (!/^https:\/\/(?:\w+\.)?discord(?:app)?\.com\/api\/webhooks\//.test(url)) return false;
+  const d = diaLocal(c.fecha), [H, M] = c.hora.split(':').map(Number);
+  const cuando = `${DIAS_ES[d.getDay()]} ${d.getDate()} de ${MESES_ES[d.getMonth()]}, ${H % 12 || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'a. m.' : 'p. m.'}`;
+  const md = s => String(s || '').replace(/[\\*_~`|>\[\]()#]/g, '\\$&').replace(/@/g, '@\u200b');
+  const telVer = `${c.tel.slice(0, 3)} ${c.tel.slice(3, 6)} ${c.tel.slice(6)}`;
+  const saludo = `Hola ${String(c.nombre).split(' ')[0]}, le saluda la ${CONFIG.NOMBRE}. Le confirmamos su cita el ${cuando.replace(',', ' a las')} ` + // la hora ya termina en "a. m." o "p. m."
+    `Nuestra dirección: ${CONFIG.DIRECCION} ¡Le esperamos!`;
+  const contenido = [`🦷 **Nueva cita — ${cuando}**`, `**Paciente:** ${md(c.nombre)} · ${telVer}`, `**Motivo:** ${md(String(c.motivo).replace(/ \(paciente\)/, ''))}`,
+    c.notas ? `**Comentarios:** ${md(c.notas)}` : '', `**Origen:** ${md(c.origen)}`,
+    `👉 [Confirmar por WhatsApp](https://wa.me/52${c.tel}?text=${encodeURIComponent(saludo)})`].filter(Boolean).join('\n');
+  const r = UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    payload: JSON.stringify({ username: 'Agenda en línea', content: contenido.slice(0, 1990), flags: 4, allowed_mentions: { parse: [] } }) });
+  return r.getResponseCode() < 300;
+}
+
+// Ejecute esta función desde el editor para mandar un aviso de prueba a Discord.
+function probarAviso() {
+  const m = new Date(Date.now() + 86400000);
+  Logger.log(avisarDiscord({ nombre: 'Paciente de Prueba', tel: '6141234567', motivo: 'Limpieza dental', notas: 'Esto es solo una prueba', origen: 'Prueba', fecha: fechaDe(m), hora: '11:00' })
+    ? 'Aviso enviado ✓ (revise Discord)' : 'No se envió: revise la propiedad DISCORD_WEBHOOK');
 }
 
 // Ejecute esta función una vez desde el editor para dar permisos y comprobar que todo funciona.
