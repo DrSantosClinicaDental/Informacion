@@ -40,7 +40,7 @@ GTAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=AW-1707
 
 def clinic_ld():
     return {"@type": "Dentist", "@id": BASE + "/#clinica", "name": "Clínica Dental Dr. Santos", "alternateName": "Dr. Santos Dental Clinic",
-            "url": BASE + "/", "logo": BASE + "/logo.png", "image": [BASE + "/img/clinica/sala-de-espera-clinica-dental-juarez-2.jpg", BASE + "/img/clinica/consultorio-dental-juarez-2.jpg"],
+            "url": BASE + "/", "logo": BASE + "/logo.png", "image": [BASE + "/img/clinica/sala-de-espera-nueva-2.jpg", BASE + "/img/clinica/consultorio-dental-juarez-2.jpg"],
             "telephone": "+52 614 780 4673", "priceRange": "$$",
             "address": {"@type": "PostalAddress", "streetAddress": "Av. Plutarco Elías Calles 315 Sur, Col. El Colegio", "addressLocality": "Ciudad Juárez", "addressRegion": "Chihuahua", "postalCode": "32340", "addressCountry": "MX"},
             "geo": {"@type": "GeoCoordinates", "latitude": 31.7342347, "longitude": -106.440706},
