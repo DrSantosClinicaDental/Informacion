@@ -26,6 +26,8 @@ const CONFIG = {
   NOMBRE: 'Clínica Dental Dr. Santos',
   DIRECCION: 'Av. Plutarco Elías Calles 315 Sur, Col. El Colegio, 32340 Cd. Juárez, Chih.',
   WHATSAPP: '614 780 4673',
+  // Enlace para que el paciente deje su reseña en Google (abre la ventana de reseña de la clínica)
+  RESENA_URL: 'https://search.google.com/local/writereview?placeid=ChIJd_9GH7FZ54YRHD_Q8E2qVlM',
   // Texto que va en el WhatsApp de confirmación (botón del aviso en Discord), escrito por el doctor
   MENSAJE_LLEGADA: 'Le dejo la dirección:\n📍Av. Plutarco Elías Calles 315, Manzanas, 32340 Juárez, Chih.\n\n' +
     '🏬 Local a mano izquierda con vidrio polarizado y número 315 por fuera.\n' +
@@ -229,6 +231,69 @@ function configurarTelegram() {
   pr.setProperty('TELEGRAM_CHAT', String(m.chat.id));
   Logger.log('Chat guardado: ' + (m.chat.first_name || '') + ' ' + (m.chat.last_name || ''));
   Logger.log(enviar_('telegram', { text: '✅ Listo. Aquí le llegarán los avisos de cada cita nueva de la página.' }) ? 'Mensaje de prueba enviado ✓' : 'No se pudo enviar el mensaje de prueba.');
+}
+
+// ---------- resumen diario por Telegram (activador diario, en la tarde) ----------
+// 1) Citas de MAÑANA → botón para pedir confirmación por WhatsApp.
+// 2) Pacientes de HOY → botón para pedir su reseña de Google.
+// 3) Limpiezas de hace 6 meses sin cita futura → botón para invitarlos a su revisión.
+// Toma las citas del calendario que tengan teléfono (las de la página siempre lo tienen; en las que
+// usted capture a mano, escriba el WhatsApp de 10 dígitos en el título o en la descripción).
+// Los mensajes NO se mandan solos: usted toca el botón y WhatsApp abre el chat con el texto ya escrito.
+function datosCita_(ev) {
+  if (ev.isAllDayEvent()) return null;
+  const d = ev.getDescription() || '', t = ev.getTitle() || '';
+  const tel = (ev.getTag('telefono') || ((d + ' ' + t).match(/(?:\+?52\s*1?\s*)?(\d{3})[\s.-]?(\d{3})[\s.-]?(\d{4})\b/) || []).slice(1, 4).join('')).replace(/\D/g, '');
+  if (tel.length !== 10) return null;
+  const nombre = ((d.match(/^Paciente: (.*)$/m) || [])[1] || '').trim();
+  const motivo = ((d.match(/^Motivo: (.*)$/m) || [])[1] || t.split(' · ')[0] || '').trim();
+  const ini = ev.getStartTime();
+  return { tel, nombre, motivo, titulo: t, ini, hora: Utilities.formatDate(ini, tz(), 'HH:mm'), fecha: fechaDe(ini) };
+}
+function h12_(hhmm) { const [H, M] = hhmm.split(':').map(Number); return `${H % 12 || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'a. m.' : 'p. m.'}`; }
+function resumenDiario() {
+  const pr = PropertiesService.getScriptProperties();
+  if (!pr.getProperty('TELEGRAM_TOKEN') || !pr.getProperty('TELEGRAM_CHAT')) return Logger.log('Falta configurar Telegram.');
+  const cal = calendario(), ahora = new Date(), hoyF = fechaDe(ahora), dia = f => diaLocal(f);
+  const manana = new Date(dia(hoyF).getTime() + 86400000), pasado = new Date(manana.getTime() + 86400000);
+  const saludo = c => `Hola${c.nombre ? ' ' + c.nombre.split(' ')[0] : ''}, le saluda la ${CONFIG.NOMBRE}.`;
+  const wa = (tel, txt) => `https://wa.me/52${tel}?text=${encodeURIComponent(txt)}`;
+  const quien = c => c.nombre || c.titulo;
+  const cortar = s => s.length > 40 ? s.slice(0, 39) + '…' : s;
+  const bloques = [], botones = [];
+  // 1) mañana
+  const man = cal.getEvents(manana, pasado).map(datosCita_).filter(Boolean);
+  if (man.length) {
+    const d = dia(fechaDe(manana)), cuando = `${DIAS_ES[d.getDay()]} ${d.getDate()} de ${MESES_ES[d.getMonth()]}`;
+    bloques.push(`📅 <b>Mañana (${cuando}): ${man.length} cita${man.length > 1 ? 's' : ''}</b>\n` + man.map(c => `• ${h12_(c.hora)} — ${quien(c).replace(/[<>&]/g, '')}`).join('\n'));
+    man.slice(0, 25).forEach(c => botones.push([{ text: cortar(`✅ Confirmar: ${h12_(c.hora)} ${quien(c)}`), url: wa(c.tel,
+      `${saludo(c)} Le recordamos su cita de mañana ${cuando} a las ${h12_(c.hora)} ¿Nos confirma su asistencia? Si necesita cambiarla, con gusto la reagendamos.`) }]));
+  }
+  // 2) hoy (ya pasaron)
+  const hoy = cal.getEvents(dia(hoyF), ahora).map(datosCita_).filter(Boolean);
+  if (hoy.length) {
+    bloques.push(`⭐ <b>Hoy atendió a ${hoy.length} paciente${hoy.length > 1 ? 's' : ''}</b> — si quedaron contentos, pídales su reseña:\n` + hoy.map(c => `• ${quien(c).replace(/[<>&]/g, '')}`).join('\n'));
+    hoy.slice(0, 25).forEach(c => botones.push([{ text: cortar(`⭐ Pedir reseña: ${quien(c)}`), url: wa(c.tel,
+      `${saludo(c)} Gracias por su visita de hoy. Si quedó contento con la atención, nos ayudaría mucho una reseña en Google (toma un minuto): ${CONFIG.RESENA_URL}`) }]));
+  }
+  // 3) revisión: limpiezas de hace 6 meses (182 días) sin una cita futura con el mismo teléfono
+  const hace = new Date(dia(hoyF).getTime() - 182 * 86400000);
+  const lim = cal.getEvents(hace, new Date(hace.getTime() + 86400000)).map(datosCita_).filter(c => c && /limpieza|profilaxis|revisi/i.test(c.motivo + ' ' + c.titulo));
+  let nRev = 0;
+  if (lim.length) {
+    const futuros = new Set(cal.getEvents(ahora, new Date(ahora.getTime() + 300 * 86400000)).map(datosCita_).filter(Boolean).map(c => c.tel));
+    const toca = lim.filter(c => !futuros.has(c.tel));
+    nRev = toca.length;
+    if (toca.length) {
+      bloques.push(`🦷 <b>Revisión de 6 meses</b> (su limpieza fue el ${hace.getDate()} de ${MESES_ES[hace.getMonth()]}):\n` + toca.map(c => `• ${quien(c).replace(/[<>&]/g, '')}`).join('\n'));
+      toca.slice(0, 25).forEach(c => botones.push([{ text: cortar(`🦷 Invitar a revisión: ${quien(c)}`), url: wa(c.tel,
+        `${saludo(c)} Ya pasaron 6 meses desde su última limpieza: es buen momento para su revisión. Puede elegir día y hora aquí: https://clinicadentaldrsantos.com/proxima-cita?cita=limpieza&o=recordatorio o responder este mensaje.`) }]));
+    }
+  }
+  if (!bloques.length) return Logger.log('Sin pendientes hoy: no se mandó resumen.');
+  const ok = enviar_('telegram', { text: bloques.join('\n\n') + '\n\n<i>Toque un botón: se abre WhatsApp con el mensaje listo para enviar.</i>', parse_mode: 'HTML',
+    link_preview_options: { is_disabled: true }, reply_markup: { inline_keyboard: botones.slice(0, 80) } });
+  Logger.log(ok ? `Resumen enviado ✓ (${man.length} mañana, ${hoy.length} hoy, ${nRev} revisión)` : 'No se pudo enviar el resumen');
 }
 
 // Si un aviso no llegó: ejecute esta función desde el editor. Vuelve a mandar los avisos

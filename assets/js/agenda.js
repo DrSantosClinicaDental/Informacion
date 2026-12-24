@@ -17,7 +17,7 @@
   const qs = new URLSearchParams(location.search);
   try { if (qs.get('gclid')) sessionStorage.setItem('gclid', qs.get('gclid')); if (qs.get('utm_source')) sessionStorage.setItem('utm', qs.get('utm_source') + '/' + (qs.get('utm_medium') || '')); } catch (e) {}
   const ss = k => { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } };
-  const origen = modo === 'proxima' ? 'QR clínica' : (ss('gclid') || /google\/(cpc|ppc|paid)/.test(ss('utm')) ? 'Google Ads' : 'Sitio web');
+  const origen = modo === 'proxima' ? (qs.get('o') === 'recordatorio' ? 'Recordatorio WhatsApp' : 'QR clínica') : (ss('gclid') || /google\/(cpc|ppc|paid)/.test(ss('utm')) ? 'Google Ads' : 'Sitio web');
 
   const APPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.2z"/></svg>';
   const ANDROID = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5l1.7-3a.4.4 0 0 0-.7-.4l-1.8 3A10.5 10.5 0 0 0 12 8a10.5 10.5 0 0 0-4.8 1.1l-1.8-3a.4.4 0 1 0-.7.4l1.7 3A9.9 9.9 0 0 0 1.5 17h21a9.9 9.9 0 0 0-4.9-7.5zM7 14.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>';
