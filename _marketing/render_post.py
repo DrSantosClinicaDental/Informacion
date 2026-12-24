@@ -52,7 +52,7 @@ li{{display:flex;gap:12px;align-items:center}} li:before{{content:"✓";flex:non
 
 def body(d, w, h):
     tall = h > w
-    photo = (REPO / d.get("photo", "img/clinica/sala-de-espera-clinica-dental-juarez-1.jpg")).as_uri()
+    photo = (REPO / d.get("photo", "img/clinica/sala-de-espera-nueva-1.jpg")).as_uri()
     kick = f'<div class="k">{e(d.get("kicker"))}</div>' if d.get("kicker") else ""
     bl = "<ul>" + "".join(f"<li>{e(b)}</li>" for b in d.get("bullets", [])) + "</ul>" if d.get("bullets") else ""
     sub = f'<p class="s" style="font-size:{44 if tall else 34}px">{e(d.get("sub"))}</p>' if d.get("sub") else ""
