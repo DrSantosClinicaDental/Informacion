@@ -103,8 +103,8 @@ UI = {
 
 PHOTOS = [
  ("consultorio.webp", {"es": "Consultorio de la Clínica Dental Dr. Santos", "en": "Treatment room at Dr. Santos Dental Clinic"}),
- ("sala-de-espera.webp", {"es": "Sala de espera de la clínica", "en": "Clinic waiting room"}),
- ("sala-de-espera-2.webp", {"es": "Recepción y sala de espera", "en": "Reception and waiting area"}),
+ ("sala-de-espera.webp", {"es": "Sala de espera con sillón y espejo", "en": "Waiting room with armchair and mirror"}),
+ ("sala-de-espera-2.webp", {"es": "Sala de espera de la clínica", "en": "Clinic waiting room"}),
 ]
 
 # Reseñas reales de Google (texto recortado, sin cambiar el sentido).
