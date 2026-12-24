@@ -235,7 +235,7 @@ function configurarTelegram() {
 
 // ---------- resumen diario por Telegram (activador diario, en la tarde) ----------
 // 1) Citas de MAÑANA → botón para pedir confirmación por WhatsApp.
-// 2) Pacientes de HOY → botón para pedir su reseña de Google.
+// 2) Pacientes de HOY → botón para pedir su reseña de Google (a todos por igual: Google no permite pedirla solo a los satisfechos).
 // 3) Limpiezas de hace 6 meses sin cita futura → botón para invitarlos a su revisión.
 // Toma las citas del calendario que tengan teléfono (las de la página siempre lo tienen; en las que
 // usted capture a mano, escriba el WhatsApp de 10 dígitos en el título o en la descripción).
@@ -272,9 +272,9 @@ function resumenDiario() {
   // 2) hoy (ya pasaron)
   const hoy = cal.getEvents(dia(hoyF), ahora).map(datosCita_).filter(Boolean);
   if (hoy.length) {
-    bloques.push(`⭐ <b>Hoy atendió a ${hoy.length} paciente${hoy.length > 1 ? 's' : ''}</b> — si quedaron contentos, pídales su reseña:\n` + hoy.map(c => `• ${quien(c).replace(/[<>&]/g, '')}`).join('\n'));
+    bloques.push(`⭐ <b>Hoy atendió a ${hoy.length} paciente${hoy.length > 1 ? 's' : ''}</b> — pídales su opinión en Google:\n` + hoy.map(c => `• ${quien(c).replace(/[<>&]/g, '')}`).join('\n'));
     hoy.slice(0, 25).forEach(c => botones.push([{ text: cortar(`⭐ Pedir reseña: ${quien(c)}`), url: wa(c.tel,
-      `${saludo(c)} Gracias por su visita de hoy. Si quedó contento con la atención, nos ayudaría mucho una reseña en Google (toma un minuto): ${CONFIG.RESENA_URL}`) }]));
+      `${saludo(c)} Gracias por su visita de hoy. Nos ayudaría mucho conocer su opinión sobre la atención en una reseña de Google (toma un minuto): ${CONFIG.RESENA_URL}`) }]));
   }
   // 3) revisión: limpiezas de hace 6 meses (182 días) sin una cita futura con el mismo teléfono
   const hace = new Date(dia(hoyF).getTime() - 182 * 86400000);
