@@ -11,6 +11,7 @@ spec.json es una lista de diseños. Campos comunes:
   "etiqueta" línea pequeña arriba (ej. "Guía rápida")
   "titulo"   titular; *palabra* sale en cursiva de acento
   "texto"    párrafo corto (opcional)
+  "nota"     línea pequeña arriba del pie (ej. "Contenido informativo; no sustituye una valoración dental.")
 Por layout:
   foto:     "foto" (ruta dentro del repo), "foco" (CSS object-position, opcional)
   guia:     "puntos": [["Título", "detalle"], ...]  (3 a 5)
@@ -62,6 +63,8 @@ h1 em{{font-style:italic;font-weight:500;color:{acc}}}
 .wa{{font:700 34px/1 Atk;display:flex;align-items:center;gap:14px;white-space:nowrap}}
 .wa i{{width:22px;height:22px;border-radius:50%;background:{C['verde']};display:block;flex:none}}
 .wa small{{font:600 24px/1 Atk;color:{sub};margin-left:6px}}
+.nota{{margin-top:auto;padding-bottom:16px;font:400 21px/1.3 Atk;color:{sub}}}
+.nota+.pie{{margin-top:0}}
 .ced{{font:400 20px/1.35 Atk;color:{sub};text-align:right;max-width:430px}}
 /* foto */
 .ph{{position:absolute;left:0;top:0;width:100%;height:56%;object-fit:cover}}
@@ -94,7 +97,8 @@ dd{{font:400 30px/1.35 Atk}}
 """
 
 def pie(d, osc):
-    return (f'<div class="pie"><div class="wa"><i></i>614 780 4673<small>WhatsApp</small></div>'
+    nota = f'<p class="nota">{e(d["nota"])}</p>' if d.get("nota") else ""
+    return (f'{nota}<div class="pie"><div class="wa"><i></i>614 780 4673<small>WhatsApp</small></div>'
             f'<div class="ced">{e(d.get("pie", "Dr. Roberto Santos · Cirujano Dentista UACJ · Céd. Prof. 15499482"))}</div></div>')
 
 def size(t, base, per):
@@ -146,7 +150,7 @@ def render(specs, out):
             pg.goto(tmp.as_uri()); pg.wait_for_load_state("load")
             pg.evaluate("document.fonts.ready")
             pg.wait_for_timeout(150)
-            over = pg.evaluate("(()=>{const i=document.querySelector('.in');return i.scrollHeight>i.clientHeight+1})()")
+            over = pg.evaluate("(()=>{const i=document.querySelector('.in');return i.scrollHeight-i.clientHeight})()") > 2
             if over:
                 print(f"AVISO: el texto no cabe en {d['name']}", file=sys.stderr)
             pg.locator(".f").screenshot(path=str(out / f"{d['name']}.jpg"), type="jpeg", quality=92)

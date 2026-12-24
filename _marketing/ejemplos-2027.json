@@ -1,0 +1,94 @@
+[
+ {
+  "name": "01-foto-sala-renovada",
+  "layout": "foto",
+  "foto": "img/clinica/sala-de-espera-nueva-1.jpg",
+  "foco": "50% 42%",
+  "etiqueta": "La clínica",
+  "titulo": "Renovamos la *sala de espera*",
+  "texto": "Así te recibimos en Av. Plutarco Elías Calles 315 Sur, cerca de Walmart Monumental. Solo con cita."
+ },
+ {
+  "name": "02-guia-fiestas",
+  "layout": "guia",
+  "etiqueta": "Guía rápida",
+  "titulo": "Que lo único que se rompa en diciembre sea *la piñata*",
+  "tam": 76,
+  "aire": 48,
+  "puntos": [
+   [
+    "No uses tus dientes de destapador",
+    "Abrir botellas o bolsas con ellos puede fracturarlos."
+   ],
+   [
+    "Ojo con nueces y dulces duros",
+    "Muérdelos con calma: pueden astillar un diente."
+   ],
+   [
+    "Agua después de dulces y refrescos",
+    "Ayuda a retirar azúcar y ácidos de los dientes."
+   ],
+   [
+    "De viaje, lleva cepillo e hilo",
+    "Las fiestas no son pausa para tu rutina de limpieza."
+   ],
+   [
+    "¿Alguna molestia? No esperes",
+    "Agenda tu valoración antes de que avance."
+   ]
+  ],
+  "nota": "Contenido informativo; no sustituye una valoración dental."
+ },
+ {
+  "name": "03-precio-valoracion-enero",
+  "layout": "precio",
+  "etiqueta": "Enero 2027",
+  "titulo": "Tu valoración, *completa*",
+  "precio": "$450",
+  "moneda": "MXN",
+  "incluye": [
+   "Consulta",
+   "Radiografías",
+   "Limpieza"
+  ],
+  "vigencia": "Precio total durante enero de 2027. Solo con cita previa."
+ },
+ {
+  "name": "04-pregunta-blanqueamiento",
+  "layout": "pregunta",
+  "tema": "oscuro",
+  "tam": 100,
+  "aire": 120,
+  "etiqueta": "¿Mito o realidad?",
+  "titulo": "¿El blanqueamiento\n*daña* tus dientes?",
+  "sello": "Mito",
+  "respuesta": "Con valoración y supervisión de tu dentista se considera un tratamiento seguro. Lo más común es una sensibilidad temporal, que es pasajera.",
+  "nota": "Contenido informativo; no sustituye una valoración dental."
+ },
+ {
+  "name": "05-aviso-como-llegar",
+  "layout": "aviso",
+  "etiqueta": "Cómo llegar",
+  "titulo": "Te esperamos en el *315*",
+  "tam": 90,
+  "grande": "Av. Plutarco Elías Calles 315 Sur, Cd. Juárez",
+  "lineas": [
+   [
+    "Referencia",
+    "Cerca de Walmart Monumental, entre Paseo Triunfo de la República y Av. Vicente Guerrero."
+   ],
+   [
+    "El local",
+    "A mano izquierda, con vidrio polarizado y el número 315 por fuera."
+   ],
+   [
+    "Estacionamiento",
+    "Sobre la calle José Borunda, a un costado del local."
+   ],
+   [
+    "Horario",
+    "Lunes a sábado de 8:00 a 19:00. Domingo de 10:00 a 17:00. Solo con cita."
+   ]
+  ]
+ }
+]
