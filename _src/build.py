@@ -87,8 +87,8 @@ def layout(L, path, title, desc, body, alt=None, faq=None, crumb=None, noindex=F
 <meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/img/web/og.jpg">
 <meta name="theme-color" content="#0f4d5c">
 <link rel="icon" href="/logo.png">
-<link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v={VERSION}">
 <script type="application/ld+json">{ld}</script>
 {GTAG}
@@ -96,7 +96,7 @@ def layout(L, path, title, desc, body, alt=None, faq=None, crumb=None, noindex=F
 <body>
 <a class="sr" href="#main">{T["skip"]}</a>
 <header class="top"><div class="wrap">
-<a class="logo" href="{T["home_path"]}"><img src="/logo.png" alt="{e(T["brand"])}" width="160" height="40"></a>
+<a class="logo" href="{T["home_path"]}"><img src="/img/brand/logo-black.png" alt="{e(T["brand"])}" width="141" height="36"></a>
 <nav class="nav" aria-label="{T["menu"]}">{nav}<a class="lang" href="{switch}" hreflang="{"en" if L == "es" else "es"}">{T["switch"]}</a>
 {agendar_top}</nav>
 </div></header>
@@ -185,16 +185,16 @@ def route_svg(L):
 <rect width="520" height="330" rx="18" fill="#eef7f8"/>
 <rect x="0" y="0" width="520" height="132" rx="18" fill="#f6fbfb"/>
 <path d="M0 132 C110 112 170 160 270 146 S430 118 520 140 V174 C430 152 360 182 270 178 S110 150 0 170z" fill="#8ccbd6"/>
-<text x="22" y="40" font-family="Poppins" font-weight="700" font-size="15" fill="#0f4d5c" opacity=".6">EL PASO, TX</text>
-<text x="22" y="214" font-family="Poppins" font-weight="700" font-size="15" fill="#0f4d5c" opacity=".6">CD. JUÁREZ</text>
-<text x="380" y="166" font-family="Poppins" font-weight="600" font-size="12" fill="#fff">Río Bravo</text>
+<text x="22" y="40" font-family="Atkinson, sans-serif" font-weight="700" font-size="15" fill="#0f4d5c" opacity=".6">EL PASO, TX</text>
+<text x="22" y="214" font-family="Atkinson, sans-serif" font-weight="700" font-size="15" fill="#0f4d5c" opacity=".6">CD. JUÁREZ</text>
+<text x="380" y="166" font-family="Atkinson, sans-serif" font-weight="600" font-size="12" fill="#fff">Río Bravo</text>
 <rect x="196" y="92" width="34" height="110" rx="6" fill="#fff" stroke="#0f4d5c" stroke-width="3"/>
 <path d="M213 102v90" stroke="#0f4d5c" stroke-width="2" stroke-dasharray="7 6"/>
-<rect x="238" y="104" width="150" height="40" rx="10" fill="#fff"/><text x="248" y="121" font-family="Poppins" font-weight="700" font-size="11.5" fill="#0f4d5c">Puente Córdova</text><text x="248" y="136" font-family="Poppins" font-size="11" fill="#0f4d5c">de las Américas</text>
+<rect x="238" y="104" width="150" height="40" rx="10" fill="#fff"/><text x="248" y="121" font-family="Atkinson, sans-serif" font-weight="700" font-size="11.5" fill="#0f4d5c">Puente Córdova</text><text x="248" y="136" font-family="Atkinson, sans-serif" font-size="11" fill="#0f4d5c">de las Américas</text>
 <path d="M213 212 C213 250 300 236 330 262 S360 292 372 300" stroke="#e7553c" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13" fill="none"/>
 <g transform="translate(262,226)"><rect x="0" y="8" width="48" height="18" rx="6" fill="#e7553c"/><path d="M7 8l7-9h19l7 9z" fill="#e7553c"/><circle cx="12" cy="27" r="5" fill="#0f4d5c"/><circle cx="36" cy="27" r="5" fill="#0f4d5c"/></g>
 <g transform="translate(352,236)"><path d="M20 0C9 0 0 9 0 20c0 15 20 34 20 34s20-19 20-34C40 9 31 0 20 0z" fill="#0f4d5c"/><circle cx="20" cy="19" r="8" fill="#fff"/></g>
-<rect x="398" y="252" width="108" height="40" rx="10" fill="#fff"/><text x="408" y="269" font-family="Poppins" font-weight="700" font-size="11.5" fill="#0f4d5c">{T["clinic"]}</text><text x="408" y="284" font-family="Poppins" font-size="11" fill="#0f4d5c">Dr. Santos</text>
+<rect x="398" y="252" width="108" height="40" rx="10" fill="#fff"/><text x="408" y="269" font-family="Atkinson, sans-serif" font-weight="700" font-size="11.5" fill="#0f4d5c">{T["clinic"]}</text><text x="408" y="284" font-family="Atkinson, sans-serif" font-size="11" fill="#0f4d5c">Dr. Santos</text>
 </svg>'''
 
 # ------------------------------------------------------------------ páginas

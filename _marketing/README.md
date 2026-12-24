@@ -52,14 +52,18 @@ Guía para las tareas automáticas de marketing y para cualquiera que publique c
 - Facebook Page: `870679932792155`
 - Instagram: `17841469431260551` (@dr.sebastiansantos)
 
-## Marca
+## Marca — Sistema de imagen 2027 (desde el 24 de diciembre de 2026)
 
-- Colores (iguales en sitio y publicaciones): azul petróleo `#0f4d5c`, petróleo oscuro `#0a3a46`, verde `#26d367`, texto sobre verde `#073b2e`, crema `#fff5e9`, coral `#e7553c`.
-- Tipografía: Poppins (700–800 títulos, 400–600 texto). Fuentes en `assets/fonts/`.
-- Logo blanco: `img/brand/logo-white.png` · logo negro: `logo.png`.
-- Fotos reales de la clínica (sin pacientes): `img/clinica/*.jpg`. Nunca usar fotos con pacientes ni antes/después sin consentimiento escrito.
-- Generador de imágenes: `_marketing/render_post.py` (ver el encabezado del archivo).
-- Tamaños: Instagram/Facebook 1080×1350 JPEG · Google Business 1200×900 JPEG.
+El portafolio completo con las razones y fuentes es `Portafolio de imagen 2027.pdf` (se le entregó al doctor). Aquí va lo que hay que seguir al publicar:
+
+- **Tipografía:** titulares en **Newsreader** (serif, peso 500, cursiva solo para la palabra clave en color de acento). Texto, precios en texto, botones y datos en **Atkinson Hyperlegible Next** (400, 600, 700). Los archivos están en `_marketing/fonts/` y `assets/fonts/`. El cero de Atkinson lleva una diagonal a propósito (no se confunde con la O). Poppins ya no se usa en piezas nuevas.
+- **Colores (iguales en sitio y publicaciones):** papel `#fbf8f3` (fondo), tinta `#12313a` (texto), petróleo `#0f4d5c` (piezas oscuras y titulares), petróleo oscuro `#0a3a46`, gris `#56707a` (texto secundario), línea `#e7e1d6`, coral `#e7553c` (solo en tamaños grandes) y coral texto `#b83a25`, verde `#26d367` **solo** para el punto o botón de WhatsApp. Proporción: 70% papel o crema, 20% petróleo, 10% acento. **Un solo elemento coral por pieza.**
+- **Plantillas:** `_marketing/plantillas.py` (foto, guía, precio, pregunta, aviso), 1080×1350. Ver el encabezado del archivo. `render_post.py` queda solo para las piezas viejas.
+- **Fotos:** solo fotos reales de la clínica, del doctor o de su trabajo. Nada de dientes en 3D, ilustraciones de banco ni imágenes hechas con IA. Sin pacientes ni antes/después sin consentimiento escrito. No usar `img/clinica/consultorio-dental-juarez-2.jpg` (pedido del doctor). Fotos actuales de la sala: `img/clinica/sala-de-espera-nueva-1.jpg` y `-2.jpg`.
+- **Logo:** negro recortado `img/brand/logo-black.png`, blanco `img/brand/logo-white.png`, original `logo.png`. No se redibuja ni se cambia.
+- **Texto:** una idea por pieza; titular de máximo 9 palabras; máximo 1 emoji por texto; precio siempre total, con lo que incluye y su vigencia; sin mayúsculas sostenidas en frases largas.
+- **Medir:** envíos (compartidos) entre alcance, guardados, visitas al perfil y clics a WhatsApp. Revisar una vez al mes y repetir lo que funcionó.
+- **Tamaños:** Instagram/Facebook 1080×1350 JPEG · Google Business 1200×900 JPEG.
 
 ## Pilares de contenido (rotar)
 
