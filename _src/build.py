@@ -293,7 +293,7 @@ def service(L, s):
     return layout(L, s["path"], s["title"], s["desc"], body, alt=s.get("alt"), faq=s.get("faq"), crumb=s["crumb"])
 
 AGENDA_HEAD = '<link rel="stylesheet" href="/assets/css/agenda.css?v=20261223a">'
-AGENDA_JS = '<script src="/assets/js/agenda.js?v=20261223a" defer></script>'
+AGENDA_JS = '<script src="/assets/js/agenda.js?v=20261225" defer></script>'
 
 def agenda():
     L = "es"; T = UI[L]; A = AGENDA
